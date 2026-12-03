@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIBE BEAUTY LAB — Студия стиля, стрижек и эстетики | г. Свободный</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифты Google Fonts: Unbounded + Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        noir: '#0A0A0D',
+                        graphite: '#13131A',
+                        slateDark: '#1C1C26',
+                        ruby: '#FF2A55',
+                        aqua: '#00E5CC',
+                        violet: '#7C3AED',
+                        blush: '#FF66B3',
+                        pure: '#FFFFFF'
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        display: ['Unbounded', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-noir text-pure font-sans antialiased selection:bg-ruby selection:text-white overflow-x-hidden">
+
+    <!-- ==================== ШАПКА САЙТА (GLASSMORPHISM HEADER) ==================== -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-noir/80 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Логотип салона с геометрическим знаком -->
+            <a href="#" class="flex items-center gap-3 group shrink-0">
+                <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-tr from-violet via-blush to-aqua p-[2px] transition-transform duration-300 group-hover:rotate-6">
+                    <div class="w-full h-full bg-noir rounded-[14px] flex items-center justify-center">
+                        <!-- Геометрический символ VIBE -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 5L12 19L20 5" stroke="url(#logoGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="7" r="2.2" fill="#00E5CC"/>
+                            <defs>
+                                <linearGradient id="logoGrad" x1="4" y1="5" x2="20" y2="19" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FF2A55"/>
+                                    <stop offset="0.5" stop-color="#FF66B3"/>
+                                    <stop offset="1" stop-color="#7C3AED"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white block leading-none">
+                        VIBE <span class="text-transparent bg-clip-text bg-gradient-to-r from-aqua via-blush to-violet">BEAUTY</span>
+                    </span>
+                    <span class="text-[10px] tracking-[0.22em] text-white/50 uppercase font-semibold block mt-1">
+                        Lab • г. Свободный
+                    </span>
+                </div>
+            </a>
+
+            <!-- Навигация (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-white/75">
+                <a href="#services" class="hover:text-aqua transition-colors">Услуги и цены</a>
+                <a href="#masters" class="hover:text-blush transition-colors">Мастера</a>
+                <a href="#atmosphere" class="hover:text-violet transition-colors">Атмосфера и акции</a>
+                <a href="#contacts" class="hover:text-ruby transition-colors">Контакты</a>
+            </nav>
+
+            <!-- Кнопки действий -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="tel:+79146085328" class="hidden xl:flex items-center gap-2 text-xs font-bold text-white/85 hover:text-aqua transition-colors mr-1">
+                    <span class="w-2 h-2 rounded-full bg-aqua animate-pulse"></span>
+                    <span>+7 (914) 608 53-28</span>
+                </a>
+
+                <button onclick="openContactModal()" class="px-3.5 sm:px-4 py-2.5 rounded-full bg-graphite hover:bg-slateDark text-white border border-white/15 hover:border-aqua/60 text-xs sm:text-sm font-bold transition-all duration-200">
+                    Связаться
+                </button>
+
+                <button onclick="openBookingModal('Женская модельная стрижка + укладка — 2 200 ₽')" class="px-4 sm:px-5 py-2.5 rounded-full bg-gradient-to-r from-ruby via-blush to-violet hover:brightness-110 text-white text-xs sm:text-sm font-bold shadow-lg shadow-ruby/25 transition-all duration-200">
+                    Записаться
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO-БЛОК (НЕО-ЭДИТОРИАЛ) ==================== -->
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+        <!-- Декоративные свечения (glow-blobs) в цветах палитры -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-violet/25 rounded-full blur-[130px]"></div>
+            <div class="absolute top-20 right-0 w-[26rem] h-[26rem] bg-blush/20 rounded-full blur-[130px]"></div>
+            <div class="absolute bottom-0 left-1/3 w-80 h-80 bg-aqua/15 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-10 right-1/4 w-72 h-72 bg-ruby/15 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Левая текстовая колонка -->
+                <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+                    <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-1.5 rounded-full bg-graphite border border-white/15 text-xs font-bold">
+                        <span class="px-2.5 py-0.5 rounded-full bg-ruby text-white uppercase tracking-wider text-[10px]">−15% на первый визит</span>
+                        <span class="text-white/80">г. Свободный, Управленческая ул., 50</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.12] text-white">
+                        Твой идеальный образ в <span class="text-transparent bg-clip-text bg-gradient-to-r from-aqua via-blush to-violet">VIBE BEAUTY LAB</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-white/75 max-w-xl leading-relaxed">
+                        Современная студия стиля, сложных окрашиваний, авторских стрижек и эстетики в городе Свободный. Премиум-уход, стерильность 100% и атмосфера, в которую хочется возвращаться.
+                    </p>
+
+                    <!-- Кнопки CTA -->
+                    <div class="flex flex-wrap items-center gap-4 pt-1">
+                        <button onclick="openBookingModal('Женская модельная стрижка + укладка — 2 200 ₽')" class="px-7 py-4 rounded-full bg-gradient-to-r from-ruby via-blush to-violet hover:brightness-110 text-white font-bold text-sm sm:text-base shadow-xl shadow-violet/30 transition-all flex items-center gap-3">
+                            <span>Записаться на прием</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </button>
+
+                        <a href="#services" class="px-7 py-4 rounded-full bg-white text-noir hover:bg-aqua hover:text-noir font-bold text-sm sm:text-base transition-all">
+                            Смотреть прайс
+                        </a>
+                    </div>
+
+                    <!-- Блок преимуществ / цифр -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/10">
+                        <div class="p-3.5 rounded-2xl bg-graphite/90 border border-white/10">
+                            <p class="font-display text-lg sm:text-xl font-bold text-aqua">7+ лет</p>
+                            <p class="text-xs text-white/60 mt-1">Опыт топ-мастеров</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-graphite/90 border border-white/10">
+                            <p class="font-display text-lg sm:text-xl font-bold text-blush">100%</p>
+                            <p class="text-xs text-white/60 mt-1">Стерильность СанПиН</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-graphite/90 border border-white/10">
+                            <p class="font-display text-lg sm:text-xl font-bold text-violet">LUXE</p>
+                            <p class="text-xs text-white/60 mt-1">Премиум-косметика</p>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-graphite/90 border border-white/10">
+                            <p class="font-display text-lg sm:text-xl font-bold text-ruby">24/7</p>
+                            <p class="text-xs text-white/60 mt-1">Онлайн-запись</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая editorial-карточка -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-[2rem] bg-gradient-to-b from-slateDark to-graphite p-6 sm:p-7 border border-white/15 shadow-2xl overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-aqua via-blush to-ruby"></div>
+
+                        <!-- Верхние бейджи карточки -->
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="px-3 py-1 rounded-full bg-aqua/15 text-aqua border border-aqua/30 text-xs font-bold">
+                                ★ 5.0 Рейтинг гостей
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-violet/20 text-blush border border-blush/30 text-xs font-bold">
+                                09:00 – 21:00
+                            </span>
+                        </div>
+
+                        <!-- Визуальный постер студии -->
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-noir border border-white/10">
+                            <img 
+                                src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=85" 
+                                alt="Интерьер и стиль VIBE BEAUTY LAB" 
+                                onerror="this.src='https://placehold.co/800x600/13131A/00E5CC?text=VIBE+BEAUTY+LAB'"
+                                class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-noir/90 via-noir/20 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-widest text-aqua font-bold">Хиты сезона</span>
+                                    <p class="font-display text-base sm:text-lg font-bold text-white mt-0.5">Airtouch & Стрижки</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-ruby text-white text-xs font-extrabold">от 1 100 ₽</span>
+                            </div>
+                        </div>
+
+                        <!-- Адрес и телефон внутри карточки -->
+                        <div class="space-y-3 mt-5">
+                            <div class="p-3.5 rounded-2xl bg-noir/80 border border-white/10 flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-violet/20 text-blush flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-wider text-white/50 font-bold">Локация студии</p>
+                                    <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Амурская обл., г. Свободный, Управленческая ул., 50</p>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-noir/80 border border-white/10 flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-[11px] uppercase tracking-wider text-white/50 font-bold">Запись по телефону</p>
+                                    <a href="tel:+79146085328" class="text-base sm:text-lg font-extrabold text-white hover:text-aqua transition-colors">
+                                        +7 (914) 608 53-28
+                                    </a>
+                                </div>
+                                <button onclick="copyPhone()" class="px-3.5 py-2 rounded-xl bg-aqua text-noir hover:bg-white text-xs font-extrabold transition-colors">
+                                    Скопировать
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ИНТЕРАКТИВНЫЙ КАТАЛОГ УСЛУГ И ЦЕН ==================== -->
+    <section id="services" class="py-16 sm:py-24 bg-pure text-noir rounded-t-[2.5rem] sm:rounded-t-[3.5rem]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-violet mb-2">
+                        <span class="w-6 h-0.5 bg-ruby"></span>
+                        <span>Прозрачный прайс-лист</span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-noir">
+                        Услуги и цены
+                    </h2>
+                </div>
+                <p class="text-sm sm:text-base text-noir/70 max-w-md">
+                    Выберите нужную категорию и нажмите «Записаться» — выбранная услуга автоматически добавится в форму записи.
+                </p>
+            </div>
+
+            <!-- Вкладки категорий -->
+            <div id="service-tabs" class="flex flex-wrap gap-2.5 mb-10">
+                <button data-cat="all" class="srv-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-noir text-white shadow-md">
+                    Все услуги
+                </button>
+                <button data-cat="haircuts" class="srv-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-slate-100 text-noir hover:bg-aqua/25">
+                    Стрижки и укладки
+                </button>
+                <button data-cat="coloring" class="srv-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-slate-100 text-noir hover:bg-violet/15">
+                    Окрашивание и уход
+                </button>
+                <button data-cat="nails" class="srv-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-slate-100 text-noir hover:bg-blush/20">
+                    Маникюр и педикюр
+                </button>
+                <button data-cat="brows" class="srv-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-slate-100 text-noir hover:bg-ruby/15">
+                    Брови, ресницы и макияж
+                </button>
+            </div>
+
+            <!-- Сетка услуг (рендерится через JS) -->
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Заполняется скриптом -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== БЛОК «МАСТЕРА СТУДИИ» ==================== -->
+    <section id="masters" class="py-16 sm:py-24 bg-noir border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-aqua">Команда профессионалов</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Топ-мастера студии</h2>
+                </div>
+                <p class="text-sm text-white/65 max-w-md">
+                    Регулярно повышаем квалификацию в ведущих академиях стиля и подбираем образ под вашу индивидуальность.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Мастер 1 -->
+                <div class="group rounded-3xl bg-graphite border border-white/10 hover:border-aqua/60 overflow-hidden flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-slateDark">
+                            <img 
+                                src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=700&q=80" 
+                                alt="Алина Морозова — Топ-стилист" 
+                                onerror="this.src='https://placehold.co/600x450/1C1C26/00E5CC?text=ALINA+MOROZOVA'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-noir/85 backdrop-blur-xs text-aqua text-xs font-bold border border-aqua/30">
+                                Опыт 8 лет
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-blush">Топ-стилист • Колорист</span>
+                            <h3 class="font-display text-xl font-bold text-white mt-1">Алина Морозова</h3>
+                            <p class="text-xs sm:text-sm text-white/70 mt-2.5 leading-relaxed">
+                                Эксперт по сложным техникам окрашивания (Airtouch, Шатуш), авторским женским и мужским стрижкам и реконструкции волос.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openBookingModal('Женская модельная стрижка + укладка — 2 200 ₽', 'Алина Морозова (Топ-стилист)')" class="w-full py-3.5 rounded-2xl bg-slateDark hover:bg-aqua hover:text-noir text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                            Записаться к Алине →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Мастер 2 -->
+                <div class="group rounded-3xl bg-graphite border border-white/10 hover:border-blush/60 overflow-hidden flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-slateDark">
+                            <img 
+                                src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=700&q=80" 
+                                alt="Виктория Соколова — Мастер ногтевого сервиса" 
+                                onerror="this.src='https://placehold.co/600x450/1C1C26/FF66B3?text=VIKTORIA+SOKOLOVA'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-noir/85 backdrop-blur-xs text-blush text-xs font-bold border border-blush/30">
+                                Опыт 6 лет
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-violet">Nail-эксперт • Подолог</span>
+                            <h3 class="font-display text-xl font-bold text-white mt-1">Виктория Соколова</h3>
+                            <p class="text-xs sm:text-sm text-white/70 mt-2.5 leading-relaxed">
+                                Идеальный комбинированный маникюр с выравниванием архитектурой, актуальный дизайн, укрепление гелем и деликатный смарт-педикюр.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openBookingModal('Комбинированный маникюр с покрытием гель-лак — 2 100 ₽', 'Виктория Соколова (Nail-мастер)')" class="w-full py-3.5 rounded-2xl bg-slateDark hover:bg-blush hover:text-noir text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                            Записаться к Виктории →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Мастер 3 -->
+                <div class="group rounded-3xl bg-graphite border border-white/10 hover:border-violet/60 overflow-hidden flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-slateDark">
+                            <img 
+                                src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80" 
+                                alt="Дарья Ким — Бровист-визажист" 
+                                onerror="this.src='https://placehold.co/600x450/1C1C26/7C3AED?text=DARYA+KIM'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-noir/85 backdrop-blur-xs text-ruby text-xs font-bold border border-ruby/30">
+                                Опыт 5 лет
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-aqua">Бровист • Визажист • Ламимейкер</span>
+                            <h3 class="font-display text-xl font-bold text-white mt-1">Дарья Ким</h3>
+                            <p class="text-xs sm:text-sm text-white/70 mt-2.5 leading-relaxed">
+                                Натуральная архитектура бровей без перетемнения, выразительное ламинирование ресниц с ботоксом и стойкий макияж для особых событий.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openBookingModal('Архитектура, коррекция и окрашивание бровей — 1 400 ₽', 'Дарья Ким (Бровист-визажист)')" class="w-full py-3.5 rounded-2xl bg-slateDark hover:bg-violet text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                            Записаться к Дарье →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== БЛОК «АТМОСФЕРА И АКЦИИ» (BENTO-СЕТКА) ==================== -->
+    <section id="atmosphere" class="py-16 sm:py-24 bg-graphite border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-blush">Специальные предложения</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-2">Атмосфера и акции студии</h2>
+            </div>
+
+            <!-- Bento Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <!-- Карточка 1: Скидка -15% на первый визит -->
+                <div class="md:col-span-7 rounded-3xl bg-gradient-to-br from-ruby via-blush to-violet p-7 sm:p-9 text-white flex flex-col justify-between relative overflow-hidden shadow-xl">
+                    <div class="relative z-10 max-w-lg">
+                        <span class="px-3.5 py-1 rounded-full bg-noir/30 backdrop-blur-xs text-xs font-extrabold uppercase tracking-wider">
+                            Welcome-бонус
+                        </span>
+                        <h3 class="font-display text-2xl sm:text-4xl font-bold mt-4 leading-tight">
+                            Скидка −15% на первый визит в VIBE BEAUTY LAB
+                        </h3>
+                        <p class="text-sm sm:text-base text-white/90 mt-3 leading-relaxed">
+                            Познакомьтесь с нашими мастерами на выгодных условиях: скидка действует на любую стрижку, укладку, маникюр или оформление бровей.
+                        </p>
+                    </div>
+                    <div class="relative z-10 mt-7">
+                        <button onclick="openBookingModal('Первый визит со скидкой −15%')" class="px-6 py-3.5 rounded-full bg-noir text-white hover:bg-white hover:text-noir font-bold text-xs sm:text-sm transition-colors">
+                            Активировать скидку −15%
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Карточка 2: Подарочные сертификаты -->
+                <div class="md:col-span-5 rounded-3xl bg-noir border border-white/15 p-7 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-violet/20 text-blush flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Подарочные сертификаты</h3>
+                        <p class="text-xs sm:text-sm text-white/70 mt-2.5 leading-relaxed">
+                            Электронные и дизайнерские печатные сертификаты номиналом от 2 000 ₽ до 15 000 ₽ — идеальный подарок для близких в г. Свободный.
+                        </p>
+                    </div>
+                    <button onclick="openContactModal('Хочу оформить подарочный сертификат')" class="mt-6 w-full py-3 rounded-2xl bg-slateDark hover:bg-violet text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                        Заказать сертификат
+                    </button>
+                </div>
+
+                <!-- Карточка 3: Стерильность по СанПиН -->
+                <div class="md:col-span-6 rounded-3xl bg-noir border border-white/15 p-7 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-aqua/15 text-aqua flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-lg font-bold text-white">Безупречная стерильность 100%</h4>
+                        <p class="text-xs sm:text-sm text-white/65 mt-1.5 leading-relaxed">
+                            Трёхэтапная обработка инструментов по нормам СанПиН, сухожар медицинского класса, крафт-пакеты вскрываются строго при вас и одноразовые расходники.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Карточка 4: Кофе и матча для гостей -->
+                <div class="md:col-span-6 rounded-3xl bg-noir border border-white/15 p-7 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-ruby/15 text-ruby flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-lg font-bold text-white">Спешелти-кофе и матча-бар</h4>
+                        <p class="text-xs sm:text-sm text-white/65 mt-1.5 leading-relaxed">
+                            Угощаем каждого гостя свежесваренным капучино на классическом или кокосовом молоке, церемониальной матчей, травяным чаем и авторскими комплиментами.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== БЛОК КОНТАКТОВ, ФОРМЫ И ЛОКАЦИИ ==================== -->
+    <section id="contacts" class="py-16 sm:py-24 bg-noir border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Левая колонка: Контакты и встроенная быстрая заявка -->
+                <div class="lg:col-span-5 rounded-3xl bg-graphite p-7 sm:p-8 border border-white/10 flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-aqua/15 text-aqua text-xs font-extrabold uppercase tracking-wider">
+                            Ждём вас в гости
+                        </span>
+                        <h2 class="font-display text-3xl font-bold text-white mt-4">Контакты студии</h2>
+
+                        <div class="space-y-4 mt-6">
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-white/50 font-bold">Точный адрес</p>
+                                <p class="text-sm sm:text-base font-bold text-white mt-1">
+                                    Амурская обл., г. Свободный, Управленческая ул., 50
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-white/50 font-bold">Телефон и мессенджеры</p>
+                                <a href="tel:+79146085328" class="inline-block font-display text-2xl font-bold text-aqua hover:text-blush transition-colors mt-1">
+                                    +7 (914) 608 53-28
+                                </a>
+                            </div>
+
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-white/50 font-bold">График работы</p>
+                                <p class="text-sm text-white/85 font-semibold mt-1">Ежедневно с 09:00 до 21:00</p>
+                            </div>
+                        </div>
+
+                        <!-- Кнопки быстрого копирования и звонка -->
+                        <div class="grid grid-cols-2 gap-2.5 mt-5">
+                            <button onclick="copyAddress()" class="py-2.5 px-3 rounded-xl bg-slateDark hover:bg-white hover:text-noir text-white font-bold text-xs transition-colors">
+                                Скопировать адрес
+                            </button>
+                            <button onclick="copyPhone()" class="py-2.5 px-3 rounded-xl bg-slateDark hover:bg-aqua hover:text-noir text-white font-bold text-xs transition-colors">
+                                Скопировать номер
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Встроенная форма быстрой заявки -->
+                    <form onsubmit="submitInlineForm(event)" class="pt-5 border-t border-white/10 space-y-3">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-blush">Быстрая заявка на консультацию</p>
+                        <input type="text" required placeholder="Ваше имя" class="w-full px-4 py-3 rounded-xl bg-noir border border-white/15 text-sm text-white focus:outline-none focus:border-aqua">
+                        <input type="tel" required placeholder="+7 (___) ___-__-__" oninput="applyPhoneMask(this)" maxlength="18" class="w-full px-4 py-3 rounded-xl bg-noir border border-white/15 text-sm text-white focus:outline-none focus:border-aqua">
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-ruby via-blush to-violet hover:brightness-110 text-white font-bold text-xs uppercase tracking-wider transition-all">
+                            Перезвоните мне
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Правая колонка: Стилизованная интерактивная схема проезда -->
+                <div class="lg:col-span-7 rounded-3xl bg-graphite border border-white/10 overflow-hidden relative min-h-[380px] flex flex-col justify-between p-6">
+                    <!-- Векторная стилизованная карта г. Свободный -->
+                    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+                        <rect width="800" height="500" fill="#0D0D14"/>
+                        <!-- Городские кварталы -->
+                        <rect x="40" y="30" width="170" height="105" rx="16" fill="#151520"/>
+                        <rect x="245" y="30" width="310" height="105" rx="16" fill="#151520"/>
+                        <rect x="590" y="30" width="170" height="105" rx="16" fill="#151520"/>
+                        <rect x="40" y="350" width="170" height="115" rx="16" fill="#151520"/>
+                        <rect x="245" y="350" width="310" height="115" rx="16" fill="#151520"/>
+                        <rect x="590" y="350" width="170" height="115" rx="16" fill="#151520"/>
+
+                        <!-- Дороги -->
+                        <g stroke="#222232" stroke-width="14" stroke-linecap="round">
+                            <line x1="0" y1="155" x2="800" y2="155"/>
+                            <line x1="0" y1="330" x2="800" y2="330"/>
+                            <line x1="225" y1="0" x2="225" y2="500"/>
+                            <line x1="575" y1="0" x2="575" y2="500"/>
+                        </g>
+
+                        <!-- Управленческая улица -->
+                        <line x1="0" y1="242" x2="800" y2="242" stroke="url(#streetGrad)" stroke-width="18"/>
+                        <line x1="0" y1="242" x2="800" y2="242" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="10 10"/>
+                        <text x="65" y="220" fill="#9CA3AF" font-family="Manrope, sans-serif" font-size="12" font-weight="800" letter-spacing="2">Г. СВОБОДНЫЙ • УПРАВЛЕНЧЕСКАЯ УЛ.</text>
+
+                        <!-- Точка салона дом 50 -->
+                        <circle cx="420" cy="242" r="54" fill="#FF66B3" fill-opacity="0.14"/>
+                        <circle cx="420" cy="242" r="28" fill="#00E5CC" fill-opacity="0.28"/>
+                        <circle cx="420" cy="242" r="11" fill="#FF2A55" stroke="#FFFFFF" stroke-width="3"/>
+                        <rect x="335" y="174" width="170" height="30" rx="15" fill="#7C3AED"/>
+                        <text x="420" y="193" text-anchor="middle" fill="#FFFFFF" font-family="Unbounded, sans-serif" font-size="10" font-weight="700">VIBE BEAUTY • Д. 50</text>
+
+                        <defs>
+                            <linearGradient id="streetGrad" x1="0" y1="242" x2="800" y2="242" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#7C3AED" stop-opacity="0.55"/>
+                                <stop offset="0.5" stop-color="#FF66B3" stop-opacity="0.55"/>
+                                <stop offset="1" stop-color="#00E5CC" stop-opacity="0.55"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <!-- Верхняя плашка адреса -->
+                    <div class="relative z-10 inline-flex items-center gap-2.5 self-start px-4 py-2 rounded-full bg-noir/90 backdrop-blur-md border border-white/15 text-xs font-bold text-white">
+                        <span class="w-2.5 h-2.5 rounded-full bg-aqua animate-pulse"></span>
+                        <span>Амурская обл., г. Свободный, Управленческая ул., 50</span>
+                    </div>
+
+                    <!-- Нижняя панель перехода в Яндекс.Карты -->
+                    <div class="relative z-10 mt-auto p-4 sm:p-5 rounded-2xl bg-noir/95 backdrop-blur-md border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="font-display text-base sm:text-lg font-bold text-white">VIBE BEAUTY LAB</p>
+                            <p class="text-xs text-white/65 mt-0.5">Удобная парковка у входа • Ежедневно 09:00–21:00</p>
+                        </div>
+                        <a 
+                            href="https://yandex.ru/maps/?text=Амурская+область,+Свободный,+Управленческая+улица,+50" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="px-5 py-3 rounded-full bg-aqua text-noir hover:bg-white font-extrabold text-xs uppercase tracking-wider shrink-0 transition-colors flex items-center justify-center gap-2"
+                        >
+                            <span>Открыть в Яндекс.Картах</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ФУТЕР ==================== -->
+    <footer class="bg-noir border-t border-white/10 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <p class="font-display text-base font-bold text-white">
+                    VIBE <span class="text-blush">BEAUTY LAB</span>
+                </p>
+                <p class="text-xs text-white/55 mt-1">
+                    Амурская обл., г. Свободный, Управленческая ул., 50 • Ежедневно: 09:00–21:00
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-bold">
+                <a href="tel:+79146085328" class="text-aqua hover:text-white transition-colors">+7 (914) 608 53-28</a>
+                <button onclick="openContactModal()" class="text-white/80 hover:text-blush transition-colors">Связаться</button>
+                <button onclick="openBookingModal('Женская модельная стрижка + укладка — 2 200 ₽')" class="px-4 py-2 rounded-full bg-gradient-to-r from-ruby to-violet text-white">Записаться на прием</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ПЛАВАЮЩАЯ КНОПКА СВЯЗИ (ПРАВЫЙ НИЖНИЙ УГОЛ) ==================== -->
+    <button onclick="openContactModal()" aria-label="Связаться со студией" class="fixed bottom-6 right-6 z-30 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-ruby via-blush to-violet text-white shadow-2xl shadow-blush/40 hover:scale-105 transition-all border border-white/25">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+        <span class="text-xs font-extrabold uppercase tracking-wider">Связаться</span>
+    </button>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО 1: ЗАПИСАТЬСЯ НА ПРИЕМ ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-noir/85 backdrop-blur-md overflow-y-auto">
+        <div class="relative w-full max-w-lg rounded-3xl bg-graphite border border-white/15 p-6 sm:p-8 shadow-2xl my-8">
+            <div class="absolute top-0 inset-x-0 h-1.5 rounded-t-3xl bg-gradient-to-r from-aqua via-blush to-ruby"></div>
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slateDark text-white hover:bg-ruby flex items-center justify-center transition-colors">
+                ✕
+            </button>
+
+            <div id="booking-form-wrapper">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-aqua">Онлайн-запись 24/7</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Записаться на прием</h3>
+                <p class="text-xs text-white/60 mt-1">г. Свободный, Управленческая ул., 50</p>
+
+                <form onsubmit="handleBookingSubmit(event)" class="space-y-4 mt-5">
+                    <!-- Выбор услуги -->
+                    <div>
+                        <label class="block text-xs font-bold text-white/80 mb-1.5">Выберите услугу</label>
+                        <select id="modal-service-select" class="w-full px-4 py-3 rounded-xl bg-noir border border-white/15 text-xs sm:text-sm text-white font-semibold focus:outline-none focus:border-aqua">
+                            <!-- Заполняется из списка услуг через JS -->
+                        </select>
+                    </div>
+
+                    <!-- Выбор мастера -->
+                    <div>
+                        <label class="block text-xs font-bold text-white/80 mb-1.5">Мастер</label>
+                        <select id="modal-master-select" class="w-full px-4 py-3 rounded-xl bg-noir border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-blush">
+                            <option value="Любой свободный топ-мастер">Любой свободный топ-мастер</option>
+                            <option value="Алина Морозова (Топ-стилист)">Алина Морозова (Топ-стилист)</option>
+                            <option value="Виктория Соколова (Nail-мастер)">Виктория Соколова (Nail-мастер)</option>
+                            <option value="Дарья Ким (Бровист-визажист)">Дарья Ким (Бровист-визажист)</option>
+                        </select>
+                    </div>
+
+                    <!-- Дата и слоты времени -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-white/80 mb-1.5">Дата визита</label>
+                            <input id="modal-date" type="date" required class="w-full px-4 py-2.5 rounded-xl bg-noir border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-violet">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-white/80 mb-1.5">Удобное время</label>
+                            <div id="time-slots" class="grid grid-cols-3 gap-1.5">
+                                <button type="button" onclick="selectTimeSlot(this, '10:00')" class="slot-btn py-2 rounded-lg bg-aqua text-noir text-xs font-extrabold">10:00</button>
+                                <button type="button" onclick="selectTimeSlot(this, '12:30')" class="slot-btn py-2 rounded-lg bg-noir border border-white/15 text-white text-xs font-bold hover:border-aqua">12:30</button>
+                                <button type="button" onclick="selectTimeSlot(this, '15:00')" class="slot-btn py-2 rounded-lg bg-noir border border-white/15 text-white text-xs font-bold hover:border-aqua">15:00</button>
+                                <button type="button" onclick="selectTimeSlot(this, '17:30')" class="slot-btn py-2 rounded-lg bg-noir border border-white/15 text-white text-xs font-bold hover:border-aqua">17:30</button>
+                                <button type="button" onclick="selectTimeSlot(this, '19:00')" class="slot-btn py-2 rounded-lg bg-noir border border-white/15 text-white text-xs font-bold hover:border-aqua">19:00</button>
+                                <button type="button" onclick="selectTimeSlot(this, '20:00')" class="slot-btn py-2 rounded-lg bg-noir border border-white/15 text-white text-xs font-bold hover:border-aqua">20:00</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Имя и телефон -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-white/80 mb-1.5">Ваше имя</label>
+                            <input id="modal-client-name" type="text" required placeholder="Екатерина" class="w-full px-4 py-3 rounded-xl bg-noir border border-white/15 text-sm text-white focus:outline-none focus:border-ruby">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-white/80 mb-1.5">Телефон</label>
+                            <input id="modal-client-phone" type="tel" required placeholder="+7 (___) ___-__-__" oninput="applyPhoneMask(this)" maxlength="18" class="w-full px-4 py-3 rounded-xl bg-noir border border-white/15 text-sm text-white focus:outline-none focus:border-ruby">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-full bg-gradient-to-r from-ruby via-blush to-violet hover:brightness-110 text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-ruby/30 transition-all">
+                        Подтвердить запись
+                    </button>
+                </form>
+            </div>
+
+            <!-- Экран подтверждения записи -->
+            <div id="booking-success-wrapper" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-aqua to-violet text-noir mx-auto flex items-center justify-center text-3xl font-extrabold shadow-lg">✓</div>
+                <span class="text-xs font-extrabold uppercase tracking-widest text-aqua">Запись подтверждена</span>
+                <h4 class="font-display text-2xl sm:text-3xl font-bold text-white">Ждём вас в VIBE BEAUTY LAB!</h4>
+                <p id="booking-result-text" class="text-xs sm:text-sm text-white/80 leading-relaxed"></p>
+                <div class="p-3.5 rounded-2xl bg-noir border border-white/10 text-xs text-white/75">
+                    г. Свободный, Управленческая ул., 50<br>
+                    Телефон администратора: <strong class="text-aqua">+7 (914) 608 53-28</strong>
+                </div>
+                <button onclick="closeBookingModal()" class="px-7 py-3 rounded-full bg-white text-noir font-extrabold text-xs uppercase tracking-wider">
+                    Отлично
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО 2: БЫСТРАЯ СВЯЗЬ ==================== -->
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-noir/85 backdrop-blur-md">
+        <div class="relative w-full max-w-md rounded-3xl bg-graphite border border-white/15 p-6 sm:p-8 shadow-2xl">
+            <div class="absolute top-0 inset-x-0 h-1.5 rounded-t-3xl bg-gradient-to-r from-violet via-blush to-aqua"></div>
+            <button onclick="closeContactModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slateDark text-white hover:bg-ruby flex items-center justify-center transition-colors">
+                ✕
+            </button>
+
+            <div id="contact-modal-form">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-blush">VIBE Concierge</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Связаться со студией</h3>
+                <p class="text-xs text-white/65 mt-1.5">
+                    Позвоните в 1 клик, напишите в мессенджер или закажите обратный звонок.
+                </p>
+
+                <!-- Кнопка позвонить -->
+                <a href="tel:+79146085328" class="mt-5 w-full py-3.5 px-4 rounded-2xl bg-noir border border-aqua/40 hover:border-aqua flex items-center justify-between transition-colors">
+                    <div>
+                        <span class="text-[11px] uppercase text-white/50 font-bold block">Телефон студии</span>
+                        <span class="text-base sm:text-lg font-display font-bold text-white">+7 (914) 608 53-28</span>
+                    </div>
+                    <span class="px-4 py-2 rounded-full bg-aqua text-noir text-xs font-extrabold">Позвонить</span>
+                </a>
+
+                <!-- WhatsApp и Telegram -->
+                <div class="grid grid-cols-2 gap-3 mt-3">
+                    <a href="https://wa.me/79146085328?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20VIBE%20BEAUTY%20LAB" target="_blank" rel="noopener noreferrer" class="py-3 rounded-2xl bg-noir border border-white/15 hover:border-aqua text-white text-xs font-extrabold text-center transition-colors">
+                        WhatsApp
+                    </a>
+                    <a href="https://t.me/+79146085328" target="_blank" rel="noopener noreferrer" class="py-3 rounded-2xl bg-noir border border-white/15 hover:border-blush text-white text-xs font-extrabold text-center transition-colors">
+                        Telegram
+                    </a>
+                </div>
+
+                <!-- Форма обратного звонка -->
+                <form onsubmit="handleContactSubmit(event)" class="space-y-3.5 mt-5 pt-5 border-t border-white/10">
+                    <div>
+                        <label class="block text-xs font-bold text-white/80 mb-1">Ваше имя</label>
+                        <input type="text" required placeholder="Введите имя" class="w-full px-4 py-3 rounded-xl bg-noir border border-white/15 text-sm text-white focus:outline-none focus:border-blush">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-white/80 mb-1">Телефон</label>
+                        <input type="tel" required placeholder="+7 (___) ___-__-__" oninput="applyPhoneMask(this)" maxlength="18" class="w-full px-4 py-3 rounded-xl bg-noir border border-white/15 text-sm text-white focus:outline-none focus:border-blush">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-white/80 mb-1">Комментарий или вопрос</label>
+                        <input id="contact-topic-input" type="text" placeholder="Подбор окрашивания / сертификат" class="w-full px-4 py-3 rounded-xl bg-noir border border-white/15 text-sm text-white focus:outline-none focus:border-blush">
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-violet to-blush hover:brightness-110 text-white font-bold text-xs uppercase tracking-wider transition-all">
+                        Заказать звонок
+                    </button>
+                </form>
+            </div>
+
+            <div id="contact-modal-success" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-blush text-noir mx-auto flex items-center justify-center text-3xl font-extrabold">✓</div>
+                <h4 class="font-display text-2xl font-bold text-white">Заявка отправлена!</h4>
+                <p class="text-xs sm:text-sm text-white/75">
+                    Администратор VIBE BEAUTY LAB свяжется с вами в течение 5 минут с номера <strong class="text-white">+7 (914) 608 53-28</strong>.
+                </p>
+                <button onclick="closeContactModal()" class="px-6 py-3 rounded-full bg-white text-noir font-extrabold text-xs uppercase">
+                    Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-white text-noir text-xs font-extrabold shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+        Скопировано!
+    </div>
+
+    <!-- ==================== JAVASCRIPT ЛОГИКА ==================== -->
+    <script>
+        // Полный каталог услуг салона VIBE BEAUTY LAB
+        const salonServices = [
+            {
+                id: 1,
+                category: 'haircuts',
+                badge: 'Хит студии',
+                badgeColor: 'bg-ruby text-white',
+                title: 'Женская модельная стрижка + укладка',
+                duration: '60 мин',
+                price: '2 200 ₽',
+                desc: 'Индивидуальный подбор формы по типу лица, бережное мытьё с уходом и воздушная укладка брашингом.'
+            },
+            {
+                id: 2,
+                category: 'haircuts',
+                badge: 'Для мужчин',
+                badgeColor: 'bg-aqua text-noir',
+                title: 'Мужская стрижка и оформление бороды',
+                duration: '45 мин',
+                price: '1 600 ₽',
+                desc: 'Чёткие переходы, текстурная укладка и моделирование контуров бороды с уходовым маслом.'
+            },
+            {
+                id: 3,
+                category: 'haircuts',
+                badge: 'Kids Style',
+                badgeColor: 'bg-violet text-white',
+                title: 'Детская стильная стрижка',
+                duration: '30 мин',
+                price: '1 100 ₽',
+                desc: 'Аккуратная и современная стрижка для юных гостей в комфортной дружелюбной атмосфере.'
+            },
+            {
+                id: 4,
+                category: 'coloring',
+                badge: 'Топ-услуга',
+                badgeColor: 'bg-violet text-white',
+                title: 'Сложное окрашивание (Airtouch / Балаяж / Шатуш)',
+                duration: '180 мин',
+                price: 'от 6 500 ₽',
+                desc: 'Плавные многогранные переливы, сохранение качества волос с плекс-защитой и тонирование премиум-красителями.'
+            },
+            {
+                id: 5,
+                category: 'coloring',
+                badge: 'Уход и блеск',
+                badgeColor: 'bg-aqua text-noir',
+                title: 'Тонирование и молекулярное восстановление волос',
+                duration: '90 мин',
+                price: '3 400 ₽',
+                desc: 'Обновление оттенка, глубокое заполнение структуры волоса аминокислотами и зеркальный глянец.'
+            },
+            {
+                id: 6,
+                category: 'haircuts',
+                badge: 'Вечерний образ',
+                badgeColor: 'bg-blush text-noir',
+                title: 'Вечерняя / коктейльная укладка',
+                duration: '60 мин',
+                price: '2 500 ₽',
+                desc: 'Голливудские локоны, текстурные пучки или гладкий глянцевый стайлинг со стойкой фиксацией.'
+            },
+            {
+                id: 7,
+                category: 'nails',
+                badge: 'Nail Lab',
+                badgeColor: 'bg-blush text-noir',
+                title: 'Комбинированный маникюр с покрытием гель-лак',
+                duration: '90 мин',
+                price: '2 100 ₽',
+                desc: 'Безопасная обработка кутикулы, выравнивание базой и стойкое покрытие из палитры 250+ оттенков.'
+            },
+            {
+                id: 8,
+                category: 'nails',
+                badge: 'Smart-уход',
+                badgeColor: 'bg-aqua text-noir',
+                title: 'Смарт-педикюр с покрытием',
+                duration: '90 мин',
+                price: '2 800 ₽',
+                desc: 'Деликатная шлифовка стоп смарт-дисками с молекулярным маслом, эстетика пальчиков и покрытие гель-лаком.'
+            },
+            {
+                id: 9,
+                category: 'brows',
+                badge: 'Brows',
+                badgeColor: 'bg-violet text-white',
+                title: 'Архитектура, коррекция и окрашивание бровей',
+                duration: '45 мин',
+                price: '1 400 ₽',
+                desc: 'Построение симметричной формы под черты лица, коррекция воском/пинцетом и стойкое окрашивание.'
+            },
+            {
+                id: 10,
+                category: 'brows',
+                badge: 'Взгляд',
+                badgeColor: 'bg-aqua text-noir',
+                title: 'Ламинирование ресниц + ботокс',
+                duration: '60 мин',
+                price: '2 300 ₽',
+                desc: 'Красивый естественный завиток, насыщенный чёрный пигмент и глубокое питание ресниц кератином.'
+            },
+            {
+                id: 11,
+                category: 'brows',
+                badge: 'Makeup',
+                badgeColor: 'bg-ruby text-white',
+                title: 'Вечерний или дневной макияж',
+                duration: '75 мин',
+                price: '3 200 ₽',
+                desc: 'Сияющая кожа, выразительный акцент на глаза или губы с использованием люксовой косметики.'
+            }
+        ];
+
+        let selectedTimeSlot = '10:00';
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServices('all');
+            setupServiceTabs();
+            populateModalServices();
+            setDefaultDate();
+        });
+
+        // Рендер карточек услуг
+        function renderServices(category) {
+            const grid = document.getElementById('services-grid');
+            const filtered = category === 'all'
+                ? salonServices
+                : salonServices.filter(item => item.category === category);
+
+            grid.innerHTML = filtered.map(srv => {
+                const fullLabel = `${srv.title} — ${srv.price}`;
+                return `
+                    <article class="group rounded-3xl bg-slate-50 hover:bg-noir text-noir hover:text-white p-6 border border-slate-200 hover:border-violet transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-2xl">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${srv.badgeColor}">
+                                    ${srv.badge}
+                                </span>
+                                <span class="text-xs font-bold text-noir/55 group-hover:text-aqua transition-colors">
+                                    ⏱ ${srv.duration}
+                                </span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold leading-snug">${srv.title}</h3>
+                            <p class="text-xs sm:text-sm text-noir/65 group-hover:text-white/75 mt-2.5 leading-relaxed transition-colors">
+                                ${srv.desc}
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-5 mt-5 border-t border-slate-200 group-hover:border-white/15">
+                            <span class="font-display text-xl font-bold text-noir group-hover:text-aqua transition-colors">
+                                ${srv.price}
+                            </span>
+                            <button onclick="openBookingModal('${fullLabel.replace(/'/g, "\\'")}')" class="px-5 py-2.5 rounded-full bg-noir group-hover:bg-gradient-to-r group-hover:from-ruby group-hover:to-violet text-white font-bold text-xs uppercase tracking-wider transition-all">
+                                Записаться
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Переключение вкладок категорий услуг
+        function setupServiceTabs() {
+            const tabs = document.querySelectorAll('.srv-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('bg-noir', 'text-white', 'shadow-md');
+                        t.classList.add('bg-slate-100', 'text-noir');
+                    });
+                    tab.classList.remove('bg-slate-100', 'text-noir');
+                    tab.classList.add('bg-noir', 'text-white', 'shadow-md');
+                    renderServices(tab.dataset.cat);
+                });
+            });
+        }
+
+        // Заполнение выпадающего списка услуг в модальном окне
+        function populateModalServices() {
+            const select = document.getElementById('modal-service-select');
+            const bonusOption = `<option value="Первый визит со скидкой −15%">Первый визит со скидкой −15%</option>`;
+            const options = salonServices.map(srv => {
+                const label = `${srv.title} — ${srv.price}`;
+                return `<option value="${label}">${label}</option>`;
+            }).join('');
+            select.innerHTML = options + bonusOption;
+        }
+
+        // Установка текущей/завтрашней даты по умолчанию
+        function setDefaultDate() {
+            const dateInput = document.getElementById('modal-date');
+            if (!dateInput) return;
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+            dateInput.value = today;
+        }
+
+        // Выбор временного слота в модальном окне
+        function selectTimeSlot(btn, time) {
+            selectedTimeSlot = time;
+            document.querySelectorAll('.slot-btn').forEach(b => {
+                b.className = 'slot-btn py-2 rounded-lg bg-noir border border-white/15 text-white text-xs font-bold hover:border-aqua';
+            });
+            btn.className = 'slot-btn py-2 rounded-lg bg-aqua text-noir text-xs font-extrabold';
+        }
+
+        // Авто-маска телефона +7 (___) ___-__-__
+        function applyPhoneMask(input) {
+            let digits = input.value.replace(/\D/g, '');
+            if (digits.startsWith('8')) digits = '7' + digits.slice(1);
+            if (!digits.startsWith('7') && digits.length > 0) digits = '7' + digits;
+
+            let formatted = '';
+            if (digits.length > 0) formatted = '+7';
+            if (digits.length > 1) formatted += ' (' + digits.substring(1, 4);
+            if (digits.length >= 4) formatted += ') ' + digits.substring(4, 7);
+            if (digits.length >= 7) formatted += '-' + digits.substring(7, 9);
+            if (digits.length >= 9) formatted += '-' + digits.substring(9, 11);
+
+            input.value = formatted;
+        }
+
+        // Открытие модального окна «Записаться на прием»
+        function openBookingModal(serviceLabel = '', masterLabel = '') {
+            const modal = document.getElementById('booking-modal');
+            const formWrapper = document.getElementById('booking-form-wrapper');
+            const successWrapper = document.getElementById('booking-success-wrapper');
+            const serviceSelect = document.getElementById('modal-service-select');
+            const masterSelect = document.getElementById('modal-master-select');
+
+            formWrapper.classList.remove('hidden');
+            successWrapper.classList.add('hidden');
+
+            if (serviceLabel) {
+                const exists = Array.from(serviceSelect.options).some(opt => opt.value === serviceLabel);
+                if (!exists) {
+                    const newOpt = new Option(serviceLabel, serviceLabel);
+                    serviceSelect.add(newOpt);
+                }
+                serviceSelect.value = serviceLabel;
+            }
+
+            if (masterLabel) {
+                masterSelect.value = masterLabel;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('modal-client-name').value;
+            const service = document.getElementById('modal-service-select').value;
+            const master = document.getElementById('modal-master-select').value;
+            const date = document.getElementById('modal-date').value;
+
+            document.getElementById('booking-result-text').innerHTML = `
+                <strong>${name}</strong>, вы записаны на услугу <strong>«${service}»</strong><br>
+                Мастер: <strong>${master}</strong> • Дата: <strong>${date}</strong> в <strong>${selectedTimeSlot}</strong>.
+            `;
+
+            document.getElementById('booking-form-wrapper').classList.add('hidden');
+            document.getElementById('booking-success-wrapper').classList.remove('hidden');
+        }
+
+        // Модальное окно быстрой связи
+        function openContactModal(topic = '') {
+            const modal = document.getElementById('contact-modal');
+            const formBlock = document.getElementById('contact-modal-form');
+            const successBlock = document.getElementById('contact-modal-success');
+            const topicInput = document.getElementById('contact-topic-input');
+
+            formBlock.classList.remove('hidden');
+            successBlock.classList.add('hidden');
+            if (topic) topicInput.value = topic;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contact-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            document.getElementById('contact-modal-form').classList.add('hidden');
+            document.getElementById('contact-modal-success').classList.remove('hidden');
+        }
+
+        function submitInlineForm(event) {
+            event.preventDefault();
+            event.target.reset();
+            showToast('Заявка принята! Скоро перезвоним.');
+        }
+
+        // Копирование текста + Toast-уведомление
+        function copyToClipboard(text, message) {
+            const input = document.createElement('input');
+            input.value = text;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+            showToast(message);
+        }
+
+        function copyAddress() {
+            copyToClipboard('Амурская обл., г. Свободный, Управленческая ул., 50', 'Адрес студии скопирован!');
+        }
+
+        function copyPhone() {
+            copyToClipboard('+7 (914) 608 53-28', 'Номер +7 (914) 608 53-28 скопирован!');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2400);
+        }
+    </script>
+</body>
+</html>

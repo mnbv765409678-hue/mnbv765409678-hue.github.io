@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOVA ROASTERS — Спешелти кофейня и ремесленная пекарня</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение современных шрифтов Google Fonts (Inter + Cormorant Garamond для акцентных заголовков) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Конфигурация палитры и шрифтов в Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0F0E0D',
+                        espresso: '#1C1917',
+                        roast: '#4A2C18',
+                        crema: '#7A5236',
+                        latte: '#E8DEC8',
+                        oat: '#F5EFE6',
+                        pure: '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-oat text-obsidian font-sans antialiased selection:bg-roast selection:text-white overflow-x-hidden">
+
+    <!-- ==================== ВЕРХНЯЯ НАВИГАЦИЯ (STICKY HEADER) ==================== -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-oat/85 backdrop-blur-md border-b border-obsidian/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Логотип бренда -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-obsidian text-oat flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                    <!-- Минималистичная SVG иконка кофейного зерна -->
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 3C7.5 3 4 7.03 4 12s3.5 9 8 9 8-4.03 8-9-3.5-9-8-9Z"/>
+                        <path d="M12 3c-2.5 3.5-2.5 8.5 0 12s2.5 5.5 0 6"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-bold tracking-widest text-lg block leading-none">KOVA</span>
+                    <span class="text-[10px] tracking-[0.28em] text-crema uppercase font-medium">Roasters</span>
+                </div>
+            </a>
+
+            <!-- Навигация (Desktop) -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-obsidian/80">
+                <a href="#menu" class="hover:text-roast transition-colors">Меню и цены</a>
+                <a href="#philosophy" class="hover:text-roast transition-colors">Философия</a>
+                <a href="#contacts" class="hover:text-roast transition-colors">Локации и контакты</a>
+            </nav>
+
+            <!-- Кнопки действий: Связь + Корзина -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Кнопка связи -->
+                <button onclick="openContactModal()" class="px-4 py-2.5 rounded-full border border-obsidian/20 hover:border-obsidian bg-white/60 hover:bg-obsidian hover:text-white text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-roast animate-pulse"></span>
+                    <span>Связаться</span>
+                </button>
+
+                <!-- Кнопка корзины -->
+                <button onclick="toggleCart(true)" class="relative px-4 sm:px-5 py-2.5 rounded-full bg-obsidian text-white hover:bg-roast text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-2 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span class="hidden sm:inline">Заказ</span>
+                    <span id="cart-badge" class="bg-latte text-obsidian font-bold text-xs px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO СЕКЦИЯ ==================== -->
+    <section class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Левая текстовая колонка -->
+            <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-latte/80 border border-obsidian/10 text-xs font-medium tracking-wide text-roast">
+                    <span>Свежая обжарка каждую неделю</span>
+                    <span>•</span>
+                    <span>Москва</span>
+                </div>
+
+                <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-obsidian leading-[1.05]">
+                    Эстетика вкуса в каждой <span class="italic font-normal text-roast">чашке спешелти</span> кофе.
+                </h1>
+
+                <p class="text-base sm:text-lg text-obsidian/70 max-w-xl leading-relaxed font-normal">
+                    Отборная арабика класса Specialty, авторские напитки на растительном и фермерском молоке, а также ремесленные десерты из собственной пекарни. Закажите навынос или с доставкой за 30 минут.
+                </p>
+
+                <!-- Основные CTA кнопки -->
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#menu" class="px-7 py-4 rounded-full bg-obsidian text-white hover:bg-roast font-medium text-sm sm:text-base transition-all duration-300 shadow-lg shadow-obsidian/10 flex items-center gap-2">
+                        <span>Выбрать и заказать</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                    <button onclick="openContactModal('Бронь столика')" class="px-7 py-4 rounded-full bg-white text-obsidian border border-obsidian/15 hover:border-obsidian font-medium text-sm sm:text-base transition-all duration-300">
+                        Забронировать стол
+                    </button>
+                </div>
+
+                <!-- Ключевые преимущества -->
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-obsidian/10 max-w-lg">
+                    <div>
+                        <p class="text-xl sm:text-2xl font-bold text-obsidian">87+ SCA</p>
+                        <p class="text-xs text-obsidian/60 mt-1">Оценка зерна</p>
+                    </div>
+                    <div>
+                        <p class="text-xl sm:text-2xl font-bold text-obsidian">25 мин</p>
+                        <p class="text-xs text-obsidian/60 mt-1">Средняя доставка</p>
+                    </div>
+                    <div>
+                        <p class="text-xl sm:text-2xl font-bold text-obsidian">100%</p>
+                        <p class="text-xs text-obsidian/60 mt-1">Натуральный состав</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая визуальная колонка -->
+            <div class="lg:col-span-5 relative">
+                <div class="relative rounded-[2rem] overflow-hidden bg-espresso aspect-[4/5] shadow-2xl">
+                    <img 
+                        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85" 
+                        alt="Спешелти кофе KOVA ROASTERS" 
+                        onerror="this.src='https://placehold.co/800x1000/1C1917/E8DEC8?text=KOVA+SPECIALTY+COFFEE'"
+                        class="w-full h-full object-cover object-center scale-105 hover:scale-100 transition-transform duration-700"
+                    >
+                    <!-- Градиентная подложка снизу -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/10 to-transparent"></div>
+                    
+                    <!-- Карточка-акцент поверх фото -->
+                    <div class="absolute bottom-5 left-5 right-5 p-4 sm:p-5 rounded-2xl bg-white/95 backdrop-blur-md border border-white/40 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider font-semibold text-crema">Выбор бариста</span>
+                            <h3 class="font-bold text-obsidian text-base sm:text-lg">Флэт Уайт Эфиопия Гуджи</h3>
+                            <p class="text-xs text-obsidian/65">Ноты бергамота, персика и молочного шоколада</p>
+                        </div>
+                        <button onclick="quickAddById(1)" class="shrink-0 px-4 py-2.5 rounded-xl bg-obsidian text-white hover:bg-roast text-xs font-semibold transition-colors">
+                            310 ₽ +
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ИНТЕРАКТИВНОЕ МЕНЮ С ФИЛЬТРАМИ И ЦЕНАМИ ==================== -->
+    <section id="menu" class="py-16 sm:py-24 bg-white rounded-t-[2.5rem] sm:rounded-t-[3.5rem] border-t border-obsidian/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Заголовок и вкладки категорий -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.2em] text-crema font-semibold">Онлайн-заказ</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-obsidian mt-2">Меню кофейни</h2>
+                </div>
+
+                <!-- Фильтр категорий -->
+                <div id="category-tabs" class="flex flex-wrap gap-2">
+                    <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-obsidian text-white">
+                        Всё меню
+                    </button>
+                    <button data-category="coffee" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-oat text-obsidian hover:bg-latte">
+                        Кофе
+                    </button>
+                    <button data-category="desserts" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-oat text-obsidian hover:bg-latte">
+                        Десерты
+                    </button>
+                    <button data-category="other" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-oat text-obsidian hover:bg-latte">
+                        Матча, Айс & Завтраки
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сетка товаров (заполняется через JS) -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Карточки товаров будут отрендерены скриптом -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ О НАС / ФИЛОСОФИЯ ==================== -->
+    <section id="philosophy" class="py-16 sm:py-24 bg-espresso text-oat">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <span class="text-xs uppercase tracking-[0.25em] text-latte/70">О проекте KOVA</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-white leading-tight">
+                        Честный подход к зерну и архитектуре пространства
+                    </h2>
+                    <p class="text-oat/75 text-base leading-relaxed">
+                        Мы обжариваем кофе на ростере Loring S15 Falcon, раскрывая натуральную сладость каждого лота без горечи и пережарки. В нашей витрине — только свежие круассаны на французском сливочном масле и авторские десерты без лишнего сахара.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+                            <h3 class="font-semibold text-white text-base">Альтернативное молоко</h3>
+                            <p class="text-xs text-oat/65 mt-1.5 leading-relaxed">Овсяное, миндальное, кокосовое и безлактозное молоко всегда в наличии.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+                            <h3 class="font-semibold text-white text-base">Зерно домой</h3>
+                            <p class="text-xs text-oat/65 mt-1.5 leading-relaxed">Бесплатно помолем любую пачку кофе под ваш способ заваривания.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <img 
+                        src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=80" 
+                        alt="Интерьер кофейни" 
+                        onerror="this.src='https://placehold.co/600x800/4A2C18/F5EFE6?text=INTERIOR'"
+                        class="rounded-3xl object-cover w-full h-64 sm:h-80 mt-6"
+                    >
+                    <img 
+                        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80" 
+                        alt="Латте арт" 
+                        onerror="this.src='https://placehold.co/600x800/7A5236/FFFFFF?text=LATTE+ART'"
+                        class="rounded-3xl object-cover w-full h-64 sm:h-80"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== КОНТАКТЫ И ФУТЕР ==================== -->
+    <footer id="contacts" class="bg-obsidian text-oat pt-16 pb-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <!-- Бренд -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-oat text-obsidian flex items-center justify-center font-bold">K</div>
+                        <span class="font-bold tracking-widest text-lg text-white">KOVA ROASTERS</span>
+                    </div>
+                    <p class="text-sm text-oat/60 leading-relaxed">
+                        Современная городская кофейня с собственным обжарочным цехом и кондитерской.
+                    </p>
+                </div>
+
+                <!-- Адреса -->
+                <div class="space-y-3">
+                    <h4 class="text-xs uppercase tracking-widest text-latte font-semibold">Локации</h4>
+                    <p class="text-sm text-white font-medium">ул. Малая Бронная, 24</p>
+                    <p class="text-xs text-oat/60">Ежедневно: 08:00 — 23:00</p>
+                    <p class="text-sm text-white font-medium pt-2">Столешников пер., 11</p>
+                    <p class="text-xs text-oat/60">Ежедневно: 08:30 — 22:00</p>
+                </div>
+
+                <!-- Контакты -->
+                <div class="space-y-3">
+                    <h4 class="text-xs uppercase tracking-widest text-latte font-semibold">Связь с нами</h4>
+                    <p class="text-sm text-white font-medium">+7 (495) 980-42-18</p>
+                    <p class="text-sm text-oat/70">hello@kovaroasters.ru</p>
+                    <div class="pt-2">
+                        <button onclick="openContactModal()" class="px-5 py-2.5 rounded-full bg-latte text-obsidian hover:bg-white text-xs font-semibold transition-colors">
+                            Написать или заказать звонок
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Быстрый заказ -->
+                <div class="space-y-3">
+                    <h4 class="text-xs uppercase tracking-widest text-latte font-semibold">Доставка и предзаказ</h4>
+                    <p class="text-xs text-oat/65 leading-relaxed">
+                        Бесплатная доставка при заказе от 1 200 ₽ в пределах Садового кольца. Предзаказ навынос готовим точно к вашему приходу.
+                    </p>
+                    <button onclick="toggleCart(true)" class="text-sm text-white underline underline-offset-4 hover:text-latte transition-colors">
+                        Открыть корзину заказа →
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-oat/45">
+                <p>© 2026 KOVA ROASTERS. Все права защищены.</p>
+                <div class="flex gap-6">
+                    <a href="#menu" class="hover:text-white transition-colors">Меню</a>
+                    <a href="#philosophy" class="hover:text-white transition-colors">О нас</a>
+                    <button onclick="openContactModal()" class="hover:text-white transition-colors">Обратная связь</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ПЛАВАЮЩАЯ КНОПКА СВЯЗИ (МОБИЛЬНАЯ / БЫСТРЫЙ ДОСТУП) ==================== -->
+    <button onclick="openContactModal()" aria-label="Связаться с кофейней" class="fixed bottom-6 right-6 z-30 w-14 h-14 rounded-full bg-roast text-white shadow-xl shadow-obsidian/30 hover:bg-obsidian hover:scale-105 transition-all flex items-center justify-center border border-white/15">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+    </button>
+
+    <!-- ==================== ВЫДВИЖНАЯ КОРЗИНА (ORDER DRAWER) ==================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-obsidian/60 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Шапка корзины -->
+        <div class="p-6 border-b border-obsidian/10 flex items-center justify-between bg-oat/50">
+            <div>
+                <h3 class="font-serif text-2xl font-semibold text-obsidian">Ваш заказ</h3>
+                <p class="text-xs text-obsidian/60">Свежеприготовленный кофе и десерты</p>
+            </div>
+            <button onclick="toggleCart(false)" class="w-10 h-10 rounded-full bg-white border border-obsidian/10 flex items-center justify-center hover:bg-obsidian hover:text-white transition-colors">
+                ✕
+            </button>
+        </div>
+
+        <!-- Список позиций в корзине -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Заполняется динамически -->
+        </div>
+
+        <!-- Оформление и итог -->
+        <div id="cart-footer" class="p-6 border-t border-obsidian/10 bg-oat/40 space-y-4">
+            <!-- Переключатель Самовывоз / Доставка -->
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-latte/60 text-xs font-semibold">
+                <button type="button" id="mode-pickup" onclick="setDeliveryMode('pickup')" class="py-2 rounded-lg bg-obsidian text-white transition-all">
+                    Навынос (15 мин)
+                </button>
+                <button type="button" id="mode-delivery" onclick="setDeliveryMode('delivery')" class="py-2 rounded-lg text-obsidian/70 hover:text-obsidian transition-all">
+                    Доставка курьером
+                </button>
+            </div>
+
+            <!-- Поле адреса или комментария -->
+            <div>
+                <input id="order-address" type="text" placeholder="Кофейня на Малой Бронной (или введите адрес)" class="w-full px-4 py-3 rounded-xl bg-white border border-obsidian/15 text-sm focus:outline-none focus:border-roast">
+            </div>
+
+            <!-- Итоговая сумма -->
+            <div class="flex items-center justify-between text-base font-bold text-obsidian pt-1">
+                <span>Итого к оплате:</span>
+                <span id="cart-total-price" class="text-xl">0 ₽</span>
+            </div>
+
+            <button onclick="submitOrder()" id="checkout-btn" class="w-full py-4 rounded-full bg-obsidian text-white hover:bg-roast font-semibold text-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                Оформить заказ
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО СВЯЗИ (CONTACT MODAL) ==================== -->
+    <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/65 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-obsidian/10 relative">
+            <button onclick="closeContactModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-oat flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-white transition-colors">
+                ✕
+            </button>
+
+            <div id="contact-form-wrapper">
+                <span class="text-xs uppercase tracking-widest text-crema font-semibold">KOVA Concierge</span>
+                <h3 class="font-serif text-3xl font-semibold text-obsidian mt-1">Связаться с нами</h3>
+                <p class="text-sm text-obsidian/65 mt-2">
+                    Забронируйте столик, закажите кейтеринг или задайте вопрос шеф-бариста. Ответим в течение 5 минут.
+                </p>
+
+                <form onsubmit="handleContactSubmit(event)" class="space-y-4 mt-6">
+                    <div>
+                        <label class="block text-xs font-semibold text-obsidian/80 mb-1.5">Ваше имя</label>
+                        <input type="text" required placeholder="Александр" class="w-full px-4 py-3 rounded-xl bg-oat/50 border border-obsidian/15 text-sm focus:outline-none focus:border-roast">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-obsidian/80 mb-1.5">Телефон или Telegram</label>
+                        <input type="text" required placeholder="+7 (999) 000-00-00" class="w-full px-4 py-3 rounded-xl bg-oat/50 border border-obsidian/15 text-sm focus:outline-none focus:border-roast">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-obsidian/80 mb-1.5">Повод обращения</label>
+                        <input id="contact-topic" type="text" placeholder="Бронь столика / Вопрос по заказу" class="w-full px-4 py-3 rounded-xl bg-oat/50 border border-obsidian/15 text-sm focus:outline-none focus:border-roast">
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-full bg-obsidian text-white hover:bg-roast font-semibold text-sm transition-colors">
+                        Отправить заявку
+                    </button>
+                </form>
+            </div>
+
+            <!-- Экран подтверждения отправки связи -->
+            <div id="contact-success" class="hidden text-center py-6 space-y-4">
+                <div class="w-14 h-14 rounded-full bg-roast text-white mx-auto flex items-center justify-center text-2xl">✓</div>
+                <h4 class="font-serif text-3xl font-semibold text-obsidian">Заявка принята!</h4>
+                <p class="text-sm text-obsidian/70">Наш менеджер свяжется с вами в ближайшее время.</p>
+                <button onclick="closeContactModal()" class="px-6 py-3 rounded-full bg-obsidian text-white text-xs font-semibold">
+                    Вернуться на сайт
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-obsidian text-white text-xs sm:text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-latte"></span>
+        <span id="toast-text">Добавлено в заказ</span>
+    </div>
+
+    <!-- ==================== ЛОГИКА ПРИЛОЖЕНИЯ (JAVASCRIPT) ==================== -->
+    <script>
+        // База данных позиций меню (Кофе, Десерты, Авторские напитки & Другое)
+        const menuItems = [
+            {
+                id: 1,
+                category: 'coffee',
+                name: 'Флэт Уайт Эфиопия',
+                volume: '220 мл',
+                price: 310,
+                desc: 'Двойной эспрессо на зерне Эфиопия Гуджи с шелковистой молочной пенкой.',
+                image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 2,
+                category: 'coffee',
+                name: 'Раф Солёная Карамель',
+                volume: '300 мл',
+                price: 380,
+                desc: 'Сливочный авторский раф с домашней карамелью и морской солью.',
+                image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 3,
+                category: 'coffee',
+                name: 'Фильтр-кофе Кения',
+                volume: '250 мл',
+                price: 260,
+                desc: 'Яркий профиль с нотами чёрной смородины, красного апельсина и тростника.',
+                image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 4,
+                category: 'coffee',
+                name: 'Капучино Классический',
+                volume: '250 мл',
+                price: 290,
+                desc: 'Сбалансированный эспрессо Бразилия Можиана и сладкое фермерское молоко.',
+                image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 5,
+                category: 'desserts',
+                name: 'Сан-Себастьян Чизкейк',
+                volume: '165 г',
+                price: 460,
+                desc: 'Нежный обожжённый баскский чизкейк с кремовой сердцевиной и тёмным ганашем.',
+                image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 6,
+                category: 'desserts',
+                name: 'Круассан Миндальный',
+                volume: '130 г',
+                price: 340,
+                desc: 'Хрустящее слоёное тесто, франжипан из жареного миндаля и лепестки.',
+                image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 7,
+                category: 'desserts',
+                name: 'Брауни с пеканом',
+                volume: '120 г',
+                price: 360,
+                desc: 'Влажный шоколадный бисквит на 72% бельгийском шоколаде с карамельным пеканом.',
+                image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 8,
+                category: 'other',
+                name: 'Церемониальная Матча Латте',
+                volume: '250 мл',
+                price: 390,
+                desc: 'Японский зелёный чай Удзи первого сбора на кокосовом или овсяном молоке.',
+                image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 9,
+                category: 'other',
+                name: 'Эспрессо-Тоник Юдзу',
+                volume: '330 мл',
+                price: 370,
+                desc: 'Освежающий холодный напиток на двойном эспрессо, крафтовом тонике и пюре юдзу.',
+                image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 10,
+                category: 'other',
+                name: 'Бриошь с авокадо и яйцом пашот',
+                volume: '240 г',
+                price: 540,
+                desc: 'Тёплая ремесленная бриошь, крем-чиз, спелый авокадо хасс и тыквенные семечки.',
+                image: 'https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 11,
+                category: 'other',
+                name: 'Зерно KOVA Колумбия (пачка)',
+                volume: '250 г',
+                price: 1150,
+                desc: 'Свежая обжарка под эспрессо или фильтр. Вкус: красное яблоко, карамель, какао.',
+                image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=700&q=80'
+            },
+            {
+                id: 12,
+                category: 'desserts',
+                name: 'Канеле Бордо',
+                volume: '85 г',
+                price: 250,
+                desc: 'Традиционный французский десерт с карамельной корочкой, бурбонской ванилью и ромом.',
+                image: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=700&q=80'
+            }
+        ];
+
+        // Состояние корзины и режима доставки
+        let cart = [];
+        let deliveryMode = 'pickup';
+        let currentCategory = 'all';
+
+        // Инициализация страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu('all');
+            setupCategoryFilters();
+            updateCartUI();
+        });
+
+        // Рендер карточек меню
+        function renderMenu(category) {
+            const grid = document.getElementById('menu-grid');
+            const filtered = category === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="group bg-oat/45 hover:bg-oat rounded-3xl p-4 border border-obsidian/8 hover:border-obsidian/20 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-latte mb-4">
+                            <img 
+                                src="${item.image}" 
+                                alt="${item.name}" 
+                                onerror="this.src='https://placehold.co/600x450/4A2C18/F5EFE6?text=${encodeURIComponent(item.name)}'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-semibold text-obsidian">
+                                ${item.volume}
+                            </span>
+                        </div>
+                        <h3 class="font-bold text-lg text-obsidian leading-snug">${item.name}</h3>
+                        <p class="text-xs text-obsidian/65 mt-1.5 leading-relaxed">${item.desc}</p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-5 mt-4 border-t border-obsidian/10">
+                        <span class="text-lg font-bold text-obsidian">${item.price} ₽</span>
+                        <button onclick="addToCart(${item.id})" class="px-4 py-2.5 rounded-full bg-obsidian text-white hover:bg-roast active:scale-95 text-xs font-semibold transition-all flex items-center gap-1.5">
+                            <span>Заказать</span>
+                            <span class="text-latte">+</span>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Переключение вкладок категорий
+        function setupCategoryFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-obsidian', 'text-white');
+                        b.classList.add('bg-oat', 'text-obsidian');
+                    });
+                    btn.classList.remove('bg-oat', 'text-obsidian');
+                    btn.classList.add('bg-obsidian', 'text-white');
+                    
+                    currentCategory = btn.dataset.category;
+                    renderMenu(currentCategory);
+                });
+            });
+        }
+
+        // Добавление товара в корзину
+        function addToCart(id) {
+            const product = menuItems.find(item => item.id === id);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`«${product.name}» добавлен в заказ`);
+        }
+
+        function quickAddById(id) {
+            addToCart(id);
+            toggleCart(true);
+        }
+
+        // Изменение количества в корзине
+        function changeQty(id, delta) {
+            const index = cart.findIndex(item => item.id === id);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Обновление интерфейса корзины
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalPriceEl = document.getElementById('cart-total-price');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalSum = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            badge.textContent = totalQty;
+            totalPriceEl.textContent = `${totalSum.toLocaleString('ru-RU')} ₽`;
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+                        <div class="w-14 h-14 rounded-full bg-oat flex items-center justify-center text-crema text-xl">☕</div>
+                        <p class="font-semibold text-obsidian">Корзина пока пуста</p>
+                        <p class="text-xs text-obsidian/60 max-w-xs">Выберите свежеобжаренный кофе, матча или десерт из меню, чтобы оформить заказ.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-oat/50 border border-obsidian/8">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-semibold text-sm text-obsidian truncate">${item.name}</h4>
+                        <p class="text-xs text-crema font-medium mt-0.5">${item.price * item.qty} ₽</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white rounded-full px-2 py-1 border border-obsidian/10">
+                        <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded-full hover:bg-oat text-obsidian font-bold text-sm">−</button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded-full hover:bg-oat text-obsidian font-bold text-sm">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Открытие / закрытие панели корзины
+        function toggleCart(open) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // Переключение режима получения заказа
+        function setDeliveryMode(mode) {
+            deliveryMode = mode;
+            const pickupBtn = document.getElementById('mode-pickup');
+            const deliveryBtn = document.getElementById('mode-delivery');
+            const addressInput = document.getElementById('order-address');
+
+            if (mode === 'pickup') {
+                pickupBtn.className = 'py-2 rounded-lg bg-obsidian text-white transition-all';
+                deliveryBtn.className = 'py-2 rounded-lg text-obsidian/70 hover:text-obsidian transition-all';
+                addressInput.placeholder = 'Кофейня на Малой Бронной (или время визита)';
+            } else {
+                deliveryBtn.className = 'py-2 rounded-lg bg-obsidian text-white transition-all';
+                pickupBtn.className = 'py-2 rounded-lg text-obsidian/70 hover:text-obsidian transition-all';
+                addressInput.placeholder = 'Введите улицу, дом и квартиру для курьера';
+            }
+        }
+
+        // Оформление заказа
+        function submitOrder() {
+            if (cart.length === 0) return;
+
+            const container = document.getElementById('cart-items-container');
+            const orderNumber = Math.floor(100 + Math.random() * 899);
+            const modeText = deliveryMode === 'pickup' ? 'будет готов к выдаче через 15 минут' : 'передан курьеру и приедет через 30 минут';
+
+            cart = [];
+            updateCartUI();
+
+            container.innerHTML = `
+                <div class="h-full flex flex-col items-center justify-center text-center py-10 px-4 space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-roast text-white flex items-center justify-center text-2xl shadow-lg">✓</div>
+                    <span class="text-xs uppercase tracking-widest text-crema font-bold">Заказ №${orderNumber} принят</span>
+                    <h4 class="font-serif text-3xl font-semibold text-obsidian">Уже готовим ваш кофе!</h4>
+                    <p class="text-sm text-obsidian/70 leading-relaxed">
+                        Бариста приступил к приготовлению. Ваш заказ ${modeText}.
+                    </p>
+                    <button onclick="toggleCart(false)" class="mt-4 px-6 py-3 rounded-full bg-obsidian text-white text-xs font-semibold">
+                        Отлично, спасибо
+                    </button>
+                </div>
+            `;
+        }
+
+        // Модальное окно связи
+        function openContactModal(topic = '') {
+            const modal = document.getElementById('contact-modal');
+            const formWrapper = document.getElementById('contact-form-wrapper');
+            const successWrapper = document.getElementById('contact-success');
+            const topicInput = document.getElementById('contact-topic');
+
+            formWrapper.classList.remove('hidden');
+            successWrapper.classList.add('hidden');
+            if (topic) topicInput.value = topic;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contact-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            document.getElementById('contact-form-wrapper').classList.add('hidden');
+            document.getElementById('contact-success').classList.remove('hidden');
+        }
+
+        // Уведомление Toast
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const text = document.getElementById('toast-text');
+            text.textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2400);
+        }
+    </script>
+</body>
+</html>
