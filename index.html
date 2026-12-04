@@ -1044,8 +1044,8 @@ html[data-th=light][data-c=pink]{--or:#d6317a;--hi:#f08bb7;--gl:#f8cfe0}
     <div class="rv-layout">
       <form class="rv-form" id="rv-form" novalidate>
         <h2 data-t="rvfh">Оставить отзыв</h2>
-        <label><span data-t="rvfn">Ваше имя</span><input name="name" maxlength="60" data-ph="rvfn" placeholder="Например, Алексей"></label>
-        <label><span data-t="rvfr">Проект или роль (необязательно)</span><input name="role" maxlength="80" data-ph="rvfr" placeholder="Сайт кофейни / Telegram-бот"></label>
+        <label><span data-t="rvfn">Ваше имя</span><input type="text" name="name" maxlength="60" data-ph="rvfn" placeholder="Например, Алексей" required></label>
+        <label><span data-t="rvfr">Проект или роль (необязательно)</span><input type="text" name="role" maxlength="80" data-ph="rvfr" placeholder="Сайт кофейни / Telegram-бот"></label>
         <label>
           <span data-t="rvfs">Оценка</span>
           <div class="stars" id="rv-stars" role="radiogroup" aria-label="Оценка">
@@ -1056,9 +1056,9 @@ html[data-th=light][data-c=pink]{--or:#d6317a;--hi:#f08bb7;--gl:#f8cfe0}
             <button type="button" data-star="5" class="on" aria-pressed="true">★</button>
           </div>
         </label>
-        <label><span data-t="rvft">Текст отзыва</span><textarea name="text" rows="4" maxlength="1000" data-ph="rvft" placeholder="Расскажите, как прошла работа и всё ли понравилось"></textarea></label>
-        <p class="fmsg" id="rv-msg" role="status" hidden></p>
-        <button class="vbtn vsim fsub" type="submit" data-t="rvfb">Опубликовать отзыв</button>
+        <label><span data-t="rvft">Текст отзыва</span><textarea name="text" rows="4" maxlength="1000" data-ph="rvft" placeholder="Расскажите, как прошла работа и всё ли понравилось" required></textarea></label>
+        <p class="fmsg" id="rv-msg" role="status" aria-live="polite" hidden></p>
+        <button class="vbtn vsim fsub" id="rv-sub" type="submit" data-t="rvfb">Опубликовать отзыв</button>
       </form>
       <div class="rv-list" id="rv-list"></div>
     </div>
@@ -1142,12 +1142,12 @@ html[data-th=light][data-c=pink]{--or:#d6317a;--hi:#f08bb7;--gl:#f8cfe0}
     </div>
   </div>
   <form id="cp2" role="tabpanel" aria-labelledby="tb2" hidden novalidate>
-    <label><span data-t="fn">Имя</span><input name="name" autocomplete="name" data-ph="fn" placeholder="Как вас зовут"></label>
-    <label><span data-t="ft">Задача</span><textarea name="task" rows="3" data-ph="ft" placeholder="Опишите, что нужно сделать"></textarea></label>
-    <label><span data-t="fb">Бюджет</span><input name="budget" data-ph="fb" placeholder="Например, 5000 ₽"></label>
-    <label><span data-t="fc">Как с вами связаться</span><input name="contact" data-ph="fc" placeholder="@Telegram, телефон или почта"></label>
-    <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="fmsg" id="fmsg" role="status" hidden></p>
+    <label><span data-t="fn">Имя</span><input type="text" name="name" autocomplete="name" data-ph="fn" placeholder="Как вас зовут" required></label>
+    <label><span data-t="ft">Задача</span><textarea name="task" rows="3" data-ph="ft" placeholder="Опишите, что нужно сделать" required></textarea></label>
+    <label><span data-t="fb">Бюджет</span><input type="text" name="budget" data-ph="fb" placeholder="Например, 5000 ₽"></label>
+    <label><span data-t="fc">Как с вами связаться</span><input type="text" name="contact" data-ph="fc" placeholder="@Telegram, телефон или почта" required></label>
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="new-password" aria-hidden="true">
+    <p class="fmsg" id="fmsg" role="status" aria-live="polite" hidden></p>
     <button class="vbtn vsim fsub" id="fsub" type="submit" data-t="fs">Отправить заявку</button>
   </form>
   <button class="ghost x" id="xc" type="button" data-t="cls">Закрыть</button>
@@ -1569,32 +1569,41 @@ function setRvStars(val){
 }
 rvStars.forEach(btn=>btn.onclick=()=>setRvStars(+btn.dataset.star));
 
-const rvForm=$('#rv-form'),rvMsg=$('#rv-msg'),rvSub=rvForm?rvForm.querySelector('button[type="submit"]'):null;
-if(rvForm){
-  rvForm.addEventListener('submit',async e=>{
-    e.preventDefault();
+const rvForm=$('#rv-form'),rvMsg=$('#rv-msg'),rvSub=$('#rv-sub')||(rvForm?rvForm.querySelector('button[type="submit"]'):null);
+const sayRv=(t,err=false)=>{
+  if(!rvMsg)return;
+  rvMsg.textContent=t;
+  rvMsg.className='fmsg'+(err?' err':'');
+  rvMsg.hidden=false;
+};
+if(rvForm&&rvSub){
+  const sendReview=async()=>{
     const en=lang==='en';
     const fd=new FormData(rvForm);
     const name=(fd.get('name')||'').trim();
     const role=(fd.get('role')||'').trim();
     const text=(fd.get('text')||'').trim();
     if(!name||!text){
-      rvMsg.textContent=en?'Please enter your name and review text.':'Укажите ваше имя и текст отзыва.';
-      rvMsg.className='fmsg err';
-      rvMsg.hidden=false;
+      sayRv(en?'Please enter your name and review text.':'Укажите ваше имя и текст отзыва.',true);
+      const firstEmpty=!name?'name':'text';
+      rvForm.querySelector(`[name="${firstEmpty}"]`)?.focus();
       return;
     }
     const now=new Date();
     const date=now.toLocaleDateString(en?'en-US':'ru-RU',{day:'numeric',month:'short',year:'numeric'});
     const reviewItem={name,role,rating:rvRating,text,date};
 
-    if(rvSub)rvSub.disabled=true;
+    const defaultBtnText=(en?EN:RU).rvfb;
+    rvSub.disabled=true;
+    rvSub.textContent=en?'Sending…':'Отправка…';
+    sayRv(en?'Publishing your review…':'Отправляем отзыв…');
+
     try{
       if(REVIEW_ENDPOINT){
         const message=`Имя: ${name}\nПроект / роль: ${role||'—'}\nОценка: ${rvRating} / 5\nДата: ${date}\n\nОтзыв:\n${text}`;
         const res=await fetch(REVIEW_ENDPOINT,{
           method:'POST',
-          headers:{'Content-Type':'application/json',Accept:'application/json'},
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
           body:JSON.stringify({
             name,
             role:role||'—',
@@ -1603,7 +1612,11 @@ if(rvForm){
             message
           })
         });
-        if(!res.ok)throw new Error('Failed to send review');
+        const resData=await res.json().catch(()=>({}));
+        if(!res.ok){
+          const apiErr=Array.isArray(resData.errors)?resData.errors.map(x=>x.message).join(', '):resData.error||`HTTP ${res.status}`;
+          throw new Error(apiErr);
+        }
       }
       const saved=loadSavedReviews();
       saved.unshift(reviewItem);
@@ -1611,18 +1624,23 @@ if(rvForm){
       rvForm.reset();
       setRvStars(5);
       renderReviews();
-      rvMsg.textContent=en?'Thank you! Your review has been sent and published.':'Спасибо! Отзыв отправлен на почту и опубликован.';
-      rvMsg.className='fmsg';
-      rvMsg.hidden=false;
-      setTimeout(()=>{rvMsg.hidden=true},3500);
+      sayRv(en?'Thank you! Your review has been sent and published.':'Спасибо! Отзыв отправлен на почту и опубликован.');
+      setTimeout(()=>{if(rvMsg)rvMsg.hidden=true},4000);
     }catch(err){
-      rvMsg.textContent=en?'Could not send review. Please try again later.':'Не удалось отправить отзыв. Попробуйте ещё раз.';
-      rvMsg.className='fmsg err';
-      rvMsg.hidden=false;
+      const reason=err&&err.message?` (${err.message})`:'';
+      sayRv(
+        en
+          ?`Could not send review${reason}. Check your connection or disable ad blockers.`
+          :`Не удалось отправить отзыв${reason}. Проверьте интернет или отключите блокировщик рекламы.`,
+        true
+      );
     }finally{
-      if(rvSub)rvSub.disabled=false;
+      rvSub.disabled=false;
+      rvSub.textContent=defaultBtnText;
     }
-  });
+  };
+  rvForm.addEventListener('submit',e=>{e.preventDefault();sendReview()});
+  rvSub.addEventListener('click',e=>{if(e.detail===0)return;e.preventDefault();sendReview()});
 }
 
 setLang(store('lang')==='en'?'en':'ru');
@@ -1750,28 +1768,107 @@ $('#vsim').onclick=()=>{setCtx(curName);tab(1);openC($('#vsim'))};
 // Вкладки окна контактов и форма заявки
 function tab(n){[1,2].forEach(i=>{$('#tb'+i).setAttribute('aria-selected',i===n);$('#cp'+i).hidden=i!==n})}
 $$('[data-tab]').forEach(b=>b.onclick=()=>tab(+b.dataset.tab));
+
 const cf=$('#cp2'),fmsg=$('#fmsg'),fsub=$('#fsub');
-const say=(t,err)=>{fmsg.textContent=t;fmsg.className='fmsg'+(err?' err':'');fmsg.hidden=false};
-cf.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const f=new FormData(cf),en=lang==='en';
-  if(f.get('site'))return;
-  const d={};['name','task','budget','contact'].forEach(k=>d[k]=(f.get(k)||'').trim());
-  if(!d.name||!d.task||!d.contact){say(en?'Please fill in your name, task and contact.':'Заполните имя, задачу и контакт.',true);return}
-  const text=`Имя: ${d.name}\nЗадача: ${d.task}\nБюджет: ${d.budget||'—'}\nКонтакт: ${d.contact}`;
-  if(FORM_ENDPOINT){
+const say=(t,err=false)=>{
+  if(!fmsg)return;
+  fmsg.textContent=t;
+  fmsg.className='fmsg'+(err?' err':'');
+  fmsg.hidden=false;
+};
+
+if(cf&&fsub){
+  const sendRequest=async()=>{
+    const en=lang==='en';
+    const f=new FormData(cf);
+
+    // Игнорируем только если бот заполнил скрытое поле _gotcha
+    if((f.get('_gotcha')||'').trim())return;
+
+    const d={};
+    ['name','task','budget','contact'].forEach(k=>{d[k]=(f.get(k)||'').trim()});
+
+    if(!d.name||!d.task||!d.contact){
+      say(
+        en
+          ?'Please fill in your name, task, and contact.'
+          :'Заполните обязательные поля: имя, задачу и контакт.',
+        true
+      );
+      const firstEmpty=['name','task','contact'].find(k=>!d[k]);
+      if(firstEmpty)cf.querySelector(`[name="${firstEmpty}"]`)?.focus();
+      return;
+    }
+
+    const text=`Имя: ${d.name}\nЗадача: ${d.task}\nБюджет: ${d.budget||'—'}\nКонтакт: ${d.contact}`;
+
+    if(!FORM_ENDPOINT){
+      say(en?'Opening your email app…':'Открываю почтовое приложение с заявкой…');
+      location.href=`mailto:${MAIL}?subject=${encodeURIComponent(en?'Project request':'Заявка с сайта')}&body=${encodeURIComponent(text)}`;
+      return;
+    }
+
+    const defaultBtnText=(en?EN:RU).fs;
     fsub.disabled=true;
+    fsub.textContent=en?'Sending…':'Отправка…';
+    say(en?'Sending your request…':'Отправляем заявку…');
+
     try{
-      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,message:text})});
-      if(!r.ok)throw 0;
-      cf.reset();say(en?'Request sent. I will reply within a day.':'Заявка отправлена. Отвечу в течение дня.');
-    }catch(x){say(en?'Could not send. Please use a messenger or email.':'Не получилось отправить. Напишите в мессенджер или на почту.',true)}
-    fsub.disabled=false;
-  }else{
-    say(en?'Opening your email app with the request…':'Открываю почтовое приложение с заявкой…');
-    location.href=`mailto:${MAIL}?subject=${encodeURIComponent(en?'Project request':'Заявка с сайта')}&body=${encodeURIComponent(text)}`;
-  }
-});
+      const r=await fetch(FORM_ENDPOINT,{
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'Accept':'application/json'
+        },
+        body:JSON.stringify({
+          name:d.name,
+          task:d.task,
+          budget:d.budget||'Не указан',
+          contact:d.contact,
+          message:text
+        })
+      });
+
+      const resData=await r.json().catch(()=>({}));
+
+      if(!r.ok){
+        const apiErr=Array.isArray(resData.errors)
+          ?resData.errors.map(x=>x.message).join(', ')
+          :resData.error||`HTTP ${r.status}`;
+        throw new Error(apiErr);
+      }
+
+      cf.reset();
+      say(
+        en
+          ?'Request sent! I will reply within a day.'
+          :'Заявка успешно отправлена! Отвечу в течение дня.'
+      );
+    }catch(err){
+      const reason=err&&err.message?` (${err.message})`:'';
+      say(
+        en
+          ?`Failed to send${reason}. Check your connection or message me directly.`
+          :`Не удалось отправить заявку${reason}. Проверьте интернет, отключите блокировщик рекламы или напишите в мессенджер.`,
+        true
+      );
+    }finally{
+      fsub.disabled=false;
+      fsub.textContent=defaultBtnText;
+    }
+  };
+
+  cf.addEventListener('submit',e=>{
+    e.preventDefault();
+    sendRequest();
+  });
+
+  fsub.addEventListener('click',e=>{
+    if(e.detail===0)return;
+    e.preventDefault();
+    sendRequest();
+  });
+}
 
 $('#vprev').onclick=()=>loadSite(curSite-1);
 $('#vnext').onclick=()=>loadSite(curSite+1);
