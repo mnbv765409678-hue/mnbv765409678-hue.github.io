@@ -1248,6 +1248,7 @@ const HEX={orange:'#ff5c00',cyan:'#1fd1ff',green:'#35e07a',violet:'#a77bff',pink
 const TG='Ilya13v';            // ← ваш ник в Telegram без @ (меняется в одном месте)
 const MAIL='mnbv765409678@gmail.com';
 const FORM_ENDPOINT='https://formspree.io/f/mgakggrq';
+const REVIEW_ENDPOINT='https://formspree.io/f/mljnrprb';
 const REVIEWS=[];
 const APPS=[
   {media:'',link:'',soon:true},
@@ -1467,7 +1468,7 @@ $$('[data-copy]').forEach(btn=>{
   };
 });
 
-// Отзывы с сохранением в localStorage
+// Отзывы с отправкой на почту через Formspree и сохранением в localStorage
 const RV_KEY='ig_reviews_v1';
 let rvRating=5;
 function loadSavedReviews(){
@@ -1568,9 +1569,9 @@ function setRvStars(val){
 }
 rvStars.forEach(btn=>btn.onclick=()=>setRvStars(+btn.dataset.star));
 
-const rvForm=$('#rv-form'),rvMsg=$('#rv-msg');
+const rvForm=$('#rv-form'),rvMsg=$('#rv-msg'),rvSub=rvForm?rvForm.querySelector('button[type="submit"]'):null;
 if(rvForm){
-  rvForm.addEventListener('submit',e=>{
+  rvForm.addEventListener('submit',async e=>{
     e.preventDefault();
     const en=lang==='en';
     const fd=new FormData(rvForm);
@@ -1585,16 +1586,42 @@ if(rvForm){
     }
     const now=new Date();
     const date=now.toLocaleDateString(en?'en-US':'ru-RU',{day:'numeric',month:'short',year:'numeric'});
-    const saved=loadSavedReviews();
-    saved.unshift({name,role,rating:rvRating,text,date});
-    saveReviews(saved);
-    rvForm.reset();
-    setRvStars(5);
-    renderReviews();
-    rvMsg.textContent=en?'Thank you! Your review has been published.':'Спасибо! Ваш отзыв опубликован.';
-    rvMsg.className='fmsg';
-    rvMsg.hidden=false;
-    setTimeout(()=>{rvMsg.hidden=true},3500);
+    const reviewItem={name,role,rating:rvRating,text,date};
+
+    if(rvSub)rvSub.disabled=true;
+    try{
+      if(REVIEW_ENDPOINT){
+        const message=`Имя: ${name}\nПроект / роль: ${role||'—'}\nОценка: ${rvRating} / 5\nДата: ${date}\n\nОтзыв:\n${text}`;
+        const res=await fetch(REVIEW_ENDPOINT,{
+          method:'POST',
+          headers:{'Content-Type':'application/json',Accept:'application/json'},
+          body:JSON.stringify({
+            name,
+            role:role||'—',
+            rating:`${rvRating} / 5`,
+            review:text,
+            message
+          })
+        });
+        if(!res.ok)throw new Error('Failed to send review');
+      }
+      const saved=loadSavedReviews();
+      saved.unshift(reviewItem);
+      saveReviews(saved);
+      rvForm.reset();
+      setRvStars(5);
+      renderReviews();
+      rvMsg.textContent=en?'Thank you! Your review has been sent and published.':'Спасибо! Отзыв отправлен на почту и опубликован.';
+      rvMsg.className='fmsg';
+      rvMsg.hidden=false;
+      setTimeout(()=>{rvMsg.hidden=true},3500);
+    }catch(err){
+      rvMsg.textContent=en?'Could not send review. Please try again later.':'Не удалось отправить отзыв. Попробуйте ещё раз.';
+      rvMsg.className='fmsg err';
+      rvMsg.hidden=false;
+    }finally{
+      if(rvSub)rvSub.disabled=false;
+    }
   });
 }
 
