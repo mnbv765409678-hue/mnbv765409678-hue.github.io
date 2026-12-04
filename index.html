@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="Гордеев Илья — программист. Разработка сайтов, Telegram-ботов, скриптов, приложений и игр на Python, JavaScript, C#, C++ и HTML.">
-  <meta name="yandex-verification" content="d0b5f57b068f28ce" />
 <meta property="og:title" content="Гордеев Илья — программист">
 <meta property="og:description" content="Превращаю идеи в рабочий код: от скриптов и сайтов до приложений и игр.">
 <meta property="og:type" content="website">
@@ -732,6 +731,31 @@ a.ghost{display:inline-block;text-decoration:none;text-align:center}
 .rv{margin:0 0 1rem;padding:1.2rem 1.3rem;border:1px solid var(--ln);border-radius:14px;background:var(--sf);max-width:46rem}
 .rv p{margin:0 0 .6rem}
 .rv b{color:var(--or)}
+
+/* Вкладка отзывов */
+.rv-layout{display:grid;gap:2.2rem;align-items:start}
+@media(min-width:900px){.rv-layout{grid-template-columns:minmax(18rem,23rem) 1fr}}
+.rv-form{padding:1.4rem;border:1px solid var(--ln);border-radius:18px;background:var(--sf);position:sticky;top:5.5rem}
+.rv-form h2{font-size:1.2rem;margin:0 0 .9rem}
+.rv-form label{display:block;margin-bottom:.85rem;font-size:.82rem;color:var(--mu)}
+.rv-form input,.rv-form textarea{display:block;width:100%;margin-top:.3rem;padding:.7rem .85rem;border:1px solid var(--ln);border-radius:10px;background:var(--sf2);color:var(--tx);font:400 .98rem Onest,system-ui,sans-serif;resize:vertical}
+.rv-form input:focus,.rv-form textarea:focus{outline:2px solid var(--or);outline-offset:1px}
+.stars{display:flex;gap:.35rem;margin-top:.35rem}
+.stars button{width:2.3rem;height:2.3rem;border:1px solid var(--ln);border-radius:10px;background:var(--sf2);color:var(--mu);font-size:1.2rem;line-height:1;cursor:pointer;transition:border-color .2s,color .2s,transform .15s}
+.stars button:hover{transform:scale(1.06);border-color:var(--or)}
+.stars button.on{color:var(--or);border-color:var(--or);background:color-mix(in srgb,var(--or) 12%,var(--sf2))}
+.rv-list{display:flex;flex-direction:column;gap:1rem}
+.rv-card{margin:0;padding:1.3rem 1.4rem;border:1px solid var(--ln);border-radius:16px;background:var(--sf);transition:border-color .25s}
+.rv-card:hover{border-color:color-mix(in srgb,var(--or) 55%,var(--ln))}
+.rv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem 1rem;margin-bottom:.65rem}
+.rv-author{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem}
+.rv-author b{font-family:Unbounded,Onest,sans-serif;font-size:1rem;color:var(--tx)}
+.rv-author span{font-size:.85rem;color:var(--or);font-weight:500}
+.rv-meta{display:flex;align-items:center;gap:.65rem;font-size:.85rem;color:var(--mu)}
+.rv-stars{color:var(--or);letter-spacing:.08em;font-size:.95rem}
+.rv-card p{margin:0;color:var(--tx);line-height:1.55;white-space:pre-line;-webkit-user-select:text;user-select:text}
+@media(max-width:899px){.rv-form{position:static}}
+
 @media(max-width:640px){nav{gap:.95rem}nav a{font-size:.9rem}}
 /* Светлая тема */
 html[data-th=light]{--bk:#faf6ef;--sf:#fff;--sf2:#f0ebe2;--ln:#ddd4c6;--tx:#17130e;--mu:#6a6054;--or:#e24a00;--hi:#ff8a4d;--gl:#ffd9c4;color-scheme:light}
@@ -757,6 +781,7 @@ html[data-th=light][data-c=pink]{--or:#d6317a;--hi:#f08bb7;--gl:#f8cfe0}
     <a href="#works" data-v="works" data-t="works">Мои работы</a>
     <a href="#price" data-v="price" data-t="price">Цена</a>
     <a href="#about" data-v="about" data-t="about">Обо мне</a>
+    <a href="#reviews-page" data-v="reviews-page" data-t="reviews">Отзывы</a>
     <a href="#faq" data-v="faq" data-t="faq">Вопросы</a>
   </nav>
   <button class="gear" id="gear" type="button" aria-expanded="false" aria-controls="panel" aria-label="Настройки"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
@@ -1012,6 +1037,35 @@ html[data-th=light][data-c=pink]{--or:#d6317a;--hi:#f08bb7;--gl:#f8cfe0}
   </section>
 </main>
 
+<main id="reviews-page" hidden>
+  <section class="sec">
+    <h1 data-t="reviews">Отзывы</h1>
+    <p class="sub" data-t="rvs">Впечатления о работе со мной. Оставьте свой отзыв — он сразу появится в списке.</p>
+    <div class="rv-layout">
+      <form class="rv-form" id="rv-form" novalidate>
+        <h2 data-t="rvfh">Оставить отзыв</h2>
+        <label><span data-t="rvfn">Ваше имя</span><input name="name" maxlength="60" data-ph="rvfn" placeholder="Например, Алексей"></label>
+        <label><span data-t="rvfr">Проект или роль (необязательно)</span><input name="role" maxlength="80" data-ph="rvfr" placeholder="Сайт кофейни / Telegram-бот"></label>
+        <label>
+          <span data-t="rvfs">Оценка</span>
+          <div class="stars" id="rv-stars" role="radiogroup" aria-label="Оценка">
+            <button type="button" data-star="1" class="on" aria-pressed="true">★</button>
+            <button type="button" data-star="2" class="on" aria-pressed="true">★</button>
+            <button type="button" data-star="3" class="on" aria-pressed="true">★</button>
+            <button type="button" data-star="4" class="on" aria-pressed="true">★</button>
+            <button type="button" data-star="5" class="on" aria-pressed="true">★</button>
+          </div>
+        </label>
+        <label><span data-t="rvft">Текст отзыва</span><textarea name="text" rows="4" maxlength="1000" data-ph="rvft" placeholder="Расскажите, как прошла работа и всё ли понравилось"></textarea></label>
+        <p class="fmsg" id="rv-msg" role="status" hidden></p>
+        <button class="vbtn vsim fsub" type="submit" data-t="rvfb">Опубликовать отзыв</button>
+      </form>
+      <div class="rv-list" id="rv-list"></div>
+    </div>
+    <a class="back" href="#home" data-t="back">← На главную</a>
+  </section>
+</main>
+
 <main id="faq" hidden>
   <section class="sec">
     <h1 data-t="faq">Вопросы</h1>
@@ -1167,6 +1221,9 @@ const EN={
   y3t:'I won’t disappear.',y3d:'I’m building a reputation from scratch. If I let you down, I lose not only you but everyone who would come after. So I do it well.',
   y4t:'Code comes with comments.',y4d:'You won’t be left with a “black box” where nobody knows what is written.',
   rvh:'What people say about me',rvn:'I’m just starting out, so there are no reviews yet — I don’t want to invent them. Yours could be the first. Meanwhile, see my principles above and the finished projects in “My work”.',
+  reviews:'Reviews',rvs:'Impressions of working with me. Leave your review — it will appear in the list right away.',
+  rvfh:'Leave a review',rvfn:'Your name',rvfr:'Project or role (optional)',rvfs:'Rating',rvft:'Your review',rvfb:'Publish review',
+  rvempty:'No reviews yet. Be the first to share your impressions of our work!',
   ab3:'If you need a website or a bot, message me. The estimate is free and I reply within a day. If I’m not the right fit, I will say so honestly and won’t waste your time.',
   q5:'Will you really deliver on time?',a5:'I name the timeline when I estimate the task, before work starts, and I leave some buffer. You see interim versions, so you always know where the project stands. If I see that a date is slipping, I tell you in advance, not on the last day.',
   q6:'What if I don’t like the result?',a6:'That is why we agree on a prototype first and then develop with demo access: you see the result along the way and can say in time what is off. Changes within the task are free. If we still don’t agree, we discuss it honestly and look for a solution.',
@@ -1212,6 +1269,7 @@ function setLang(l){
   $('#badge-rig').setAttribute('aria-label',l==='en'?'Ilya Gordeev, programmer. Drag or flick the badge.':'Гордеев Илья, программист. Потяните или дёрните бейдж.');
   $('#vprev').setAttribute('aria-label',l==='en'?'Previous project':'Предыдущий проект');
   $('#vnext').setAttribute('aria-label',l==='en'?'Next project':'Следующий проект');
+  if(typeof renderReviews==='function')renderReviews();
   title();store('lang',l);
 }
 
@@ -1233,8 +1291,11 @@ function title(){
   const dict=lang==='en'?EN:RU;
   document.title=(view==='home'?(lang==='en'?'Programmer':'Программист'):dict[view])+' — '+dict.name;
 }
-const VIEWS=['home','works','price','faq','about'];
-const PHT={ru:{fn:'Как вас зовут',ft:'Опишите, что нужно сделать',fb:'Например, 5000 ₽',fc:'@Telegram, телефон или почта'},en:{fn:'Your name',ft:'Describe what you need',fb:'For example, 5000 ₽',fc:'@Telegram, phone or email'}};
+const VIEWS=['home','works','price','faq','about','reviews-page'];
+const PHT={
+  ru:{fn:'Как вас зовут',ft:'Опишите, что нужно сделать',fb:'Например, 5000 ₽',fc:'@Telegram, телефон или почта',rvfn:'Например, Алексей',rvfr:'Сайт кофейни / Telegram-бот',rvft:'Расскажите, как прошла работа и всё ли понравилось'},
+  en:{fn:'Your name',ft:'Describe what you need',fb:'For example, 5000 ₽',fc:'@Telegram, phone or email',rvfn:'For example, Alex',rvfr:'Coffee shop site / Telegram bot',rvft:'Share how the collaboration went and if you liked the result'}
+};
 const target=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:'home'};
 
 /* Анимация отсчёта чисел в блоке статистики */
@@ -1277,7 +1338,7 @@ function setupReveal(){
   const groups=[
     {box:'header',sel:'.logo,nav a,.gear,.live'},
     {box:'.hero',sel:'.status,h1,.lead,.act > *,.bw'},
-    {box:'.sec',sel:'h1,h2,.sub,.lead2,.stats > div,.list > li,.row.more,.steps > li,.grid > .card,.why > li,#reviews > *,.qa,.note,.back'},
+    {box:'.sec',sel:'h1,h2,.sub,.lead2,.stats > div,.list > li,.row.more,.steps > li,.grid > .card,.why > li,#reviews > *,.rv-layout > *,.qa,.note,.back'},
     {box:'.band',sel:'h2,p,.act > *'},
     {box:'footer',sel:'span'}
   ];
@@ -1342,7 +1403,7 @@ let busy=0;
 async function go(){
   const k=target();if(busy||k===view)return;
   if(reduced){apply(k);return}
-  busy=1;const cur=$('#curtain'),cl=$('#cl');cl.textContent=(lang==='en'?EN:RU)[k];
+  busy=1;const cur=$('#curtain'),cl=$('#cl');cl.textContent=(lang==='en'?EN:RU)[k==='reviews-page'?'reviews':k];
   const a=cur.animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:480,easing:E,fill:'forwards'});
   cl.animate([{transform:'translateY(70%)',opacity:0},{transform:'none',opacity:1}],{duration:440,delay:150,easing:E,fill:'backwards'});
   await a.finished;apply(k);await new Promise(r=>setTimeout(r,150));
@@ -1406,8 +1467,140 @@ $$('[data-copy]').forEach(btn=>{
   };
 });
 
+// Отзывы с сохранением в localStorage
+const RV_KEY='ig_reviews_v1';
+let rvRating=5;
+function loadSavedReviews(){
+  try{
+    const raw=localStorage.getItem(RV_KEY);
+    const parsed=raw?JSON.parse(raw):[];
+    return Array.isArray(parsed)?parsed:[];
+  }catch(e){return[]}
+}
+function saveReviews(list){
+  try{localStorage.setItem(RV_KEY,JSON.stringify(list))}catch(e){}
+}
+function getAllReviews(){
+  return[...loadSavedReviews(),...REVIEWS];
+}
+function renderReviews(){
+  const all=getAllReviews();
+  const en=lang==='en';
+  const listEl=$('#rv-list');
+  if(listEl){
+    listEl.innerHTML='';
+    if(!all.length){
+      const empty=document.createElement('p');
+      empty.className='note';
+      empty.style.marginTop='0';
+      empty.textContent=en?EN.rvempty:'Пока отзывов нет. Оставьте первый отзыв о нашей работе!';
+      listEl.append(empty);
+    }else{
+      all.forEach(r=>{
+        const art=document.createElement('article');
+        art.className='rv-card';
+        const head=document.createElement('div');
+        head.className='rv-head';
+        const author=document.createElement('div');
+        author.className='rv-author';
+        const b=document.createElement('b');
+        b.textContent=r.name;
+        author.append(b);
+        if(r.role){
+          const sp=document.createElement('span');
+          sp.textContent=r.role;
+          author.append(sp);
+        }
+        const meta=document.createElement('div');
+        meta.className='rv-meta';
+        const stars=document.createElement('span');
+        stars.className='rv-stars';
+        const st=Math.max(1,Math.min(5,Number(r.rating)||5));
+        stars.textContent='★'.repeat(st)+'☆'.repeat(5-st);
+        meta.append(stars);
+        if(r.date){
+          const dt=document.createElement('span');
+          dt.textContent=r.date;
+          meta.append(dt);
+        }
+        head.append(author,meta);
+        const p=document.createElement('p');
+        p.textContent=r.text;
+        art.append(head,p);
+        listEl.append(art);
+      });
+    }
+  }
+  const aboutBox=$('#reviews');
+  if(aboutBox){
+    aboutBox.innerHTML='';
+    if(!all.length){
+      const note=document.createElement('p');
+      note.className='note';
+      note.id='rvnote';
+      note.style.marginTop='0';
+      note.dataset.t='rvn';
+      note.textContent=(en?EN:RU).rvn;
+      aboutBox.append(note);
+    }else{
+      all.forEach(r=>{
+        const q=document.createElement('blockquote');
+        q.className='rv';
+        const p=document.createElement('p');
+        const b=document.createElement('b');
+        p.textContent=r.text;
+        b.textContent=[r.name,r.role].filter(Boolean).join(', ');
+        q.append(p,b);
+        aboutBox.append(q);
+      });
+    }
+  }
+}
+
+const rvStars=$$('#rv-stars button');
+function setRvStars(val){
+  rvRating=val;
+  rvStars.forEach(btn=>{
+    const on=+btn.dataset.star<=val;
+    btn.classList.toggle('on',on);
+    btn.setAttribute('aria-pressed',on);
+  });
+}
+rvStars.forEach(btn=>btn.onclick=()=>setRvStars(+btn.dataset.star));
+
+const rvForm=$('#rv-form'),rvMsg=$('#rv-msg');
+if(rvForm){
+  rvForm.addEventListener('submit',e=>{
+    e.preventDefault();
+    const en=lang==='en';
+    const fd=new FormData(rvForm);
+    const name=(fd.get('name')||'').trim();
+    const role=(fd.get('role')||'').trim();
+    const text=(fd.get('text')||'').trim();
+    if(!name||!text){
+      rvMsg.textContent=en?'Please enter your name and review text.':'Укажите ваше имя и текст отзыва.';
+      rvMsg.className='fmsg err';
+      rvMsg.hidden=false;
+      return;
+    }
+    const now=new Date();
+    const date=now.toLocaleDateString(en?'en-US':'ru-RU',{day:'numeric',month:'short',year:'numeric'});
+    const saved=loadSavedReviews();
+    saved.unshift({name,role,rating:rvRating,text,date});
+    saveReviews(saved);
+    rvForm.reset();
+    setRvStars(5);
+    renderReviews();
+    rvMsg.textContent=en?'Thank you! Your review has been published.':'Спасибо! Ваш отзыв опубликован.';
+    rvMsg.className='fmsg';
+    rvMsg.hidden=false;
+    setTimeout(()=>{rvMsg.hidden=true},3500);
+  });
+}
+
 setLang(store('lang')==='en'?'en':'ru');
 setColor(store('color')||'orange');setTheme(store('theme')==='light'?'light':'dark');
+renderReviews();
 setupReveal();
 apply(target());
 
@@ -1553,11 +1746,6 @@ cf.addEventListener('submit',async e=>{
   }
 });
 
-// Отзывы
-if(REVIEWS.length){
-  const box=$('#reviews');box.innerHTML='';
-  REVIEWS.forEach(r=>{const q=document.createElement('blockquote');q.className='rv';const p=document.createElement('p'),b=document.createElement('b');p.textContent=r.text;b.textContent=[r.name,r.role].filter(Boolean).join(', ');q.append(p,b);box.append(q)});
-}
 $('#vprev').onclick=()=>loadSite(curSite-1);
 $('#vnext').onclick=()=>loadSite(curSite+1);
 $('#vx').onclick=closeV;
